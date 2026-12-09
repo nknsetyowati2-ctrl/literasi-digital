@@ -1,0 +1,2841 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DIGITAL WORD SKILLS: Menguasai Perkakas Pengolah Kata</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Tipografi Sistem Modern & Bersih (100% Offline Ready) */
+    :root {
+      --primary-blue: #2563EB;
+      --dark-blue: #1E40AF;
+      --primary-purple: #7C3AED;
+      --dark-purple: #5B21B6;
+      --bg-surface: #F8FAFC;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background-color: var(--bg-surface);
+      color: #1E293B;
+      overflow-x: hidden;
+    }
+
+    /* Animasi Halus & Transisi */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.45); }
+      50% { box-shadow: 0 0 0 10px rgba(124, 58, 237, 0); }
+    }
+
+    .animate-page {
+      animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .animate-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    .hotspot-pulse {
+      animation: pulseGlow 2.2s infinite;
+    }
+
+    /* Kertas A4 Simulasi Word */
+    .word-paper {
+      background: #FFFFFF;
+      box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.12), 0 4px 10px -2px rgba(15, 23, 42, 0.06);
+      border: 1px solid #CBD5E1;
+      min-height: 440px;
+      font-family: 'Calibri', 'Segoe UI', Arial, sans-serif;
+      line-height: 1.6;
+      outline: none;
+    }
+
+    .word-paper table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 14px 0;
+    }
+
+    .word-paper td, .word-paper th {
+      border: 1px solid #475569;
+      padding: 8px 10px;
+      min-width: 60px;
+    }
+
+    .word-paper th {
+      background-color: #EFF6FF;
+      color: #1E40AF;
+      font-weight: 700;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+
+    /* Mode Cetak Sertifikat */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #certificate-printable, #certificate-printable * {
+        visibility: visible;
+      }
+      #certificate-printable {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none !important;
+        border: 4px solid #2563EB !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-purple-200 selection:text-purple-900">
+
+  <!-- ==================== GLOBAL TOP NAVBAR (TERSEMBUNYI DI LANDING PAGE) ==================== -->
+  <header id="top-navbar" class="hidden sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Brand & Kembali ke Menu -->
+      <div class="flex items-center gap-2.5">
+        <button onclick="navigateTo('menu')" class="flex items-center gap-2 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-3 py-1.5 rounded-xl font-semibold text-xs sm:text-sm shadow-sm transition active:scale-95">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          <span>Menu Utama</span>
+        </button>
+        <div class="hidden md:block">
+          <p class="text-xs font-bold text-blue-700 tracking-wide uppercase">Digital Word Skills</p>
+          <p class="text-[11px] text-slate-500">Informatika Kelas X • Fase E</p>
+        </div>
+      </div>
+
+      <!-- Progress Bar Belajar Global -->
+      <div class="flex-1 max-w-md mx-2">
+        <div class="flex justify-between items-center text-xs mb-1">
+          <span class="font-semibold text-slate-600">Progres Belajar</span>
+          <span id="nav-progress-text" class="font-bold text-purple-700">0%</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+          <div id="nav-progress-bar" class="h-full bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Identitas Siswa & Audio Toggle -->
+      <div class="flex items-center gap-2">
+        <div class="hidden sm:flex items-center gap-1.5 bg-blue-50 border border-blue-200 px-3 py-1 rounded-xl">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span id="nav-student-badge" class="text-xs font-semibold text-blue-900 truncate max-w-[140px]">Peserta Didik</span>
+        </div>
+        <button onclick="toggleAudio()" id="nav-audio-btn" title="Musik Latar & Efek Suara" class="p-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-purple-50 hover:border-purple-300 text-slate-700 transition active:scale-95">
+          <span id="nav-audio-icon" class="text-sm font-bold flex items-center gap-1">
+            🔇 <span class="hidden lg:inline text-xs">Audio Off</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN VIEWPORT CONTAINER ==================== -->
+  <main id="app-container" class="flex-1 w-full">
+
+    <!-- =========================================================================
+         1. HALAMAN PEMBUKA (LANDING PAGE)
+    ========================================================================= -->
+    <section id="view-landing" class="min-h-screen bg-gradient-to-br from-blue-900 via-indigo-900 to-purple-900 text-white flex flex-col justify-between relative overflow-hidden">
+      <!-- Dekorasi Latar Abstrak -->
+      <div class="absolute top-[-10%] left-[-5%] w-72 h-72 bg-blue-500/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-[-10%] right-[-5%] w-96 h-96 bg-purple-500/25 rounded-full blur-3xl pointer-events-none"></div>
+
+      <!-- Top Bar Landing -->
+      <div class="max-w-7xl w-full mx-auto px-4 sm:px-8 pt-6 flex flex-wrap items-center justify-between gap-3 z-10">
+        <div class="flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium">
+          <span class="px-2 py-0.5 bg-blue-500 rounded-full text-[11px] font-bold">FASE E</span>
+          <span>Informatika Kelas X SMA/SMK • Literasi Digital</span>
+        </div>
+        <button onclick="toggleAudio()" id="landing-audio-btn" class="flex items-center gap-2 bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition active:scale-95">
+          <span id="landing-audio-text">🔇 Musik Latar: Nonaktif</span>
+        </button>
+      </div>
+
+      <!-- Hero Content -->
+      <div class="max-w-7xl w-full mx-auto px-4 sm:px-8 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center z-10">
+        <!-- Kolom Kiri: Judul & Form Mulai -->
+        <div class="lg:col-span-7 space-y-6 animate-page">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-purple-500/30 border border-purple-300/30 text-purple-100 text-xs font-semibold">
+            <span>📘 Media Pembelajaran Interaktif • Alokasi 2 × 45 Menit</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold leading-tight tracking-tight">
+            DIGITAL WORD SKILLS:
+            <span class="block text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-white to-purple-300 mt-1">
+              MENGUASAI PERKAKAS PENGOLAH KATA
+            </span>
+          </h1>
+
+          <p class="text-blue-100 text-sm sm:text-base max-w-2xl leading-relaxed">
+            Pelajari konsep, antarmuka, pemformatan dokumen profesional, simulasi langsung Microsoft Word, permainan edukasi interaktif, serta etika digital dalam satu pengalaman belajar yang seru!
+          </p>
+
+          <!-- Card Input Identitas Siswa -->
+          <div class="bg-white/95 text-slate-800 p-5 sm:p-6 rounded-2xl shadow-2xl border border-white/40 max-w-xl">
+            <h2 class="text-base sm:text-lg font-bold text-slate-800 mb-1 flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center text-sm">🎓</span>
+              Identitas Peserta Didik
+            </h2>
+            <p class="text-xs text-slate-500 mb-4">Masukkan nama lengkap dan kelasmu untuk mencatat progres belajar & sertifikat.</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+              <div class="sm:col-span-2">
+                <label for="input-student-name" class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap *</label>
+                <input type="text" id="input-student-name" placeholder="Contoh: Raka Pratama" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-200 outline-none text-sm font-medium transition" />
+              </div>
+              <div>
+                <label for="input-student-class" class="block text-xs font-bold text-slate-700 mb-1">Kelas</label>
+                <input type="text" id="input-student-class" placeholder="Contoh: X-A" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-purple-600 focus:ring-2 focus:ring-purple-200 outline-none text-sm font-medium transition" />
+              </div>
+            </div>
+
+            <div id="landing-error" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 px-3 py-2 rounded-lg mb-3">
+              ⚠️ Silakan masukkan nama kamu terlebih dahulu sebelum memulai pembelajaran.
+            </div>
+
+            <button onclick="startLearning()" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-700 hover:via-indigo-700 hover:to-purple-700 text-white font-extrabold text-sm sm:text-base tracking-wide shadow-lg shadow-blue-600/30 flex items-center justify-center gap-2.5 transition transform hover:-translate-y-0.5 active:translate-y-0">
+              <span>MULAI PEMBELAJARAN</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Ilustrasi SVG Komputer & Dokumen Digital -->
+        <div class="lg:col-span-5 flex justify-center animate-float">
+          <svg viewBox="0 0 460 400" class="w-full max-w-md drop-shadow-2xl" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="screenGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#EFF6FF"/>
+                <stop offset="100%" stop-color="#F5F3FF"/>
+              </linearGradient>
+              <linearGradient id="ribbonGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#2563EB"/>
+                <stop offset="100%" stop-color="#7C3AED"/>
+              </linearGradient>
+            </defs>
+            <!-- Lingkaran Latar -->
+            <circle cx="230" cy="200" r="165" fill="rgba(255,255,255,0.08)"/>
+            <circle cx="230" cy="200" r="130" fill="rgba(124,58,237,0.18)"/>
+
+            <!-- Monitor Komputer -->
+            <rect x="65" y="65" width="330" height="215" rx="18" fill="#1E293B" stroke="#93C5FD" stroke-width="3"/>
+            <rect x="79" y="79" width="302" height="175" rx="10" fill="url(#screenGrad)"/>
+
+            <!-- Ribbon App Pengolah Kata di Layar -->
+            <rect x="79" y="79" width="302" height="34" rx="8" fill="url(#ribbonGrad)"/>
+            <circle cx="96" cy="96" r="5" fill="#FCA5A5"/>
+            <circle cx="112" cy="96" r="5" fill="#FDE047"/>
+            <circle cx="128" cy="96" r="5" fill="#86EFAC"/>
+            <text x="150" y="100" fill="#FFFFFF" font-size="11" font-weight="bold" font-family="sans-serif">Laporan_Informatika_X.docx</text>
+
+            <!-- Lembar Kertas Dokumen di Layar -->
+            <rect x="130" y="122" width="200" height="124" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+            <!-- Judul Dokumen -->
+            <rect x="165" y="134" width="130" height="10" rx="5" fill="#2563EB"/>
+            <!-- Paragraf & Format -->
+            <rect x="146" y="154" width="168" height="6" rx="3" fill="#94A3B8"/>
+            <rect x="146" y="166" width="150" height="6" rx="3" fill="#94A3B8"/>
+            <rect x="146" y="178" width="160" height="6" rx="3" fill="#94A3B8"/>
+            <!-- Tabel Mini di Dokumen -->
+            <rect x="146" y="193" width="168" height="40" rx="4" fill="#F8FAFC" stroke="#7C3AED" stroke-width="1.5"/>
+            <line x1="146" y1="206" x2="314" y2="206" stroke="#7C3AED" stroke-width="1.5"/>
+            <line x1="202" y1="193" x2="202" y2="233" stroke="#CBD5E1" stroke-width="1.2"/>
+            <line x1="258" y1="193" x2="258" y2="233" stroke="#CBD5E1" stroke-width="1.2"/>
+
+            <!-- Penyangga Monitor -->
+            <path d="M200 280 L260 280 L272 322 L188 322 Z" fill="#334155"/>
+            <rect x="155" y="320" width="150" height="12" rx="6" fill="#64748B"/>
+
+            <!-- Floating Badge Ikon W (Word) -->
+            <g transform="translate(36, 125)">
+              <rect x="0" y="0" width="58" height="58" rx="14" fill="#2563EB" stroke="#FFFFFF" stroke-width="3"/>
+              <text x="29" y="39" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="900" font-family="sans-serif">W</text>
+            </g>
+
+            <!-- Floating Badge Format B I U -->
+            <g transform="translate(352, 175)">
+              <rect x="0" y="0" width="76" height="42" rx="12" fill="#7C3AED" stroke="#FFFFFF" stroke-width="2.5"/>
+              <text x="38" y="27" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="bold" font-family="serif">B  I  U</text>
+            </g>
+
+            <!-- Floating Centang Selesai -->
+            <g transform="translate(345, 50)">
+              <circle cx="24" cy="24" r="24" fill="#10B981" stroke="#FFFFFF" stroke-width="3"/>
+              <path d="M14 24 L21 31 L35 17" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Footer Landing -->
+      <div class="max-w-7xl w-full mx-auto px-4 sm:px-8 py-4 border-t border-white/10 flex flex-wrap justify-between items-center text-xs text-blue-200 z-10">
+        <span>Kurikulum Merdeka • Mata Pelajaran Informatika Kelas X</span>
+        <span>Aplikasi Utama: Microsoft Word • Mode Offline Siap Digunakan</span>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         2. MENU UTAMA (DASHBOARD PEMBELAJARAN)
+    ========================================================================= -->
+    <section id="view-menu" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-8 animate-page">
+      <!-- Banner Sapaan & Ringkasan Progres -->
+      <div class="bg-gradient-to-r from-blue-700 via-indigo-700 to-purple-700 rounded-3xl p-6 sm:p-8 text-white shadow-xl mb-8 relative overflow-hidden">
+        <div class="absolute right-0 top-0 w-64 h-64 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/4 pointer-events-none"></div>
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-semibold mb-2">👋 Selamat Datang di Dashboard Belajar</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold">Halo, <span id="menu-student-name" class="text-sky-200">Peserta Didik</span>!</h2>
+            <p class="text-blue-100 text-sm mt-1">Kelas: <span id="menu-student-class" class="font-bold">X</span> • Mari kuasai keterampilan pengolah kata secara bertahap.</p>
+          </div>
+          <div class="bg-white/15 backdrop-blur-md border border-white/20 rounded-2xl p-4 min-w-[240px]">
+            <div class="flex justify-between text-xs font-semibold mb-1.5">
+              <span>Total Progres Belajar</span>
+              <span id="menu-progress-pct" class="text-sky-200 font-extrabold">0%</span>
+            </div>
+            <div class="w-full h-3 bg-blue-950/50 rounded-full overflow-hidden mb-2">
+              <div id="menu-progress-bar" class="h-full bg-gradient-to-r from-sky-300 to-emerald-300 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <div class="flex justify-between text-[11px] text-blue-100">
+              <span id="menu-materi-count">Materi: 0/9</span>
+              <span id="menu-eval-score">Skor Evaluasi: -</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid 9 Menu Utama -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- 1. Petunjuk Penggunaan -->
+        <button onclick="navigateTo('petunjuk')" class="group text-left bg-white hover:bg-blue-50/40 p-6 rounded-2xl border border-slate-200 hover:border-blue-400 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center text-2xl group-hover:scale-110 transition">🧭</div>
+              <span id="badge-petunjuk" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Panduan</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-800 group-hover:text-blue-700">1. Petunjuk Penggunaan</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1.5 leading-relaxed">Langkah-langkah navigasi, cara mengerjakan simulasi, game, dan evaluasi mandiri.</p>
+          </div>
+          <span class="mt-4 text-xs font-bold text-blue-600 flex items-center gap-1">Buka Petunjuk →</span>
+        </button>
+
+        <!-- 2. Tujuan Pembelajaran -->
+        <button onclick="navigateTo('tujuan')" class="group text-left bg-white hover:bg-purple-50/40 p-6 rounded-2xl border border-slate-200 hover:border-purple-400 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center text-2xl group-hover:scale-110 transition">🎯</div>
+              <span id="badge-tujuan" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Capaian</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-800 group-hover:text-purple-700">2. Tujuan Pembelajaran</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1.5 leading-relaxed">6 kompetensi utama Fase E Elemen Literasi Digital yang akan dicapai.</p>
+          </div>
+          <span class="mt-4 text-xs font-bold text-purple-600 flex items-center gap-1">Lihat Tujuan →</span>
+        </button>
+
+        <!-- 3. Materi Pembelajaran -->
+        <button onclick="navigateTo('materi')" class="group text-left bg-white hover:bg-blue-50/40 p-6 rounded-2xl border border-slate-200 hover:border-blue-400 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-2xl group-hover:scale-110 transition">📚</div>
+              <span id="badge-materi" class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-700">0/9 Selesai</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-800 group-hover:text-indigo-700">3. Materi Pembelajaran</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1.5 leading-relaxed">9 submateri lengkap dengan ilustrasi, contoh nyata, tips shortcut, dan kuis mini.</p>
+          </div>
+          <span class="mt-4 text-xs font-bold text-indigo-600 flex items-center gap-1">Pelajari Materi →</span>
+        </button>
+
+        <!-- 4. Eksplorasi Fitur -->
+        <button onclick="navigateTo('eksplorasi')" class="group text-left bg-white hover:bg-purple-50/40 p-6 rounded-2xl border border-slate-200 hover:border-purple-400 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center text-2xl group-hover:scale-110 transition">🔍</div>
+              <span id="badge-eksplorasi" class="text-xs font-bold px-2.5 py-1 rounded-full bg-purple-100 text-purple-700">0/12 Ikon</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-800 group-hover:text-purple-700">4. Eksplorasi Fitur</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1.5 leading-relaxed">Klik 12 hotspot ikon pada Ribbon Microsoft Word untuk melihat fungsi & contohnya.</p>
+          </div>
+          <span class="mt-4 text-xs font-bold text-purple-600 flex items-center gap-1">Eksplorasi Ribbon →</span>
+        </button>
+
+        <!-- 5. Simulasi Interaktif -->
+        <button onclick="navigateTo('simulasi')" class="group text-left bg-white hover:bg-blue-50/40 p-6 rounded-2xl border border-slate-200 hover:border-blue-400 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center text-2xl group-hover:scale-110 transition">💻</div>
+              <span id="badge-simulasi" class="text-xs font-bold px-2.5 py-1 rounded-full bg-blue-100 text-blue-700">Live Editor</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-800 group-hover:text-blue-700">5. Simulasi Interaktif</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1.5 leading-relaxed">Praktik langsung mengetik, memformat teks, menyisipkan judul & tabel pada dokumen.</p>
+          </div>
+          <span class="mt-4 text-xs font-bold text-blue-600 flex items-center gap-1">Mulai Praktik →</span>
+        </button>
+
+        <!-- 6. Game Edukasi -->
+        <button onclick="navigateTo('game')" class="group text-left bg-white hover:bg-purple-50/40 p-6 rounded-2xl border border-slate-200 hover:border-purple-400 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-violet-100 text-violet-700 flex items-center justify-center text-2xl group-hover:scale-110 transition">🎮</div>
+              <span id="badge-game" class="text-xs font-bold px-2.5 py-1 rounded-full bg-violet-100 text-violet-700">3 Permainan</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-800 group-hover:text-violet-700">6. Game Edukasi</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1.5 leading-relaxed">Uji ketangkasanmu lewat Tebak Ikon, Pasangkan Fitur, dan Tantangan Digital!</p>
+          </div>
+          <span class="mt-4 text-xs font-bold text-violet-600 flex items-center gap-1">Mainkan Game →</span>
+        </button>
+
+        <!-- 7. Evaluasi -->
+        <button onclick="navigateTo('evaluasi')" class="group text-left bg-white hover:bg-blue-50/40 p-6 rounded-2xl border border-slate-200 hover:border-blue-400 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center text-2xl group-hover:scale-110 transition">📝</div>
+              <span id="badge-evaluasi" class="text-xs font-bold px-2.5 py-1 rounded-full bg-sky-100 text-sky-700">10 Soal PG</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-800 group-hover:text-sky-700">7. Evaluasi Akhir</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1.5 leading-relaxed">Kuis 10 soal pilihan ganda dengan penilaian otomatis, pembahasan, dan predikat.</p>
+          </div>
+          <span class="mt-4 text-xs font-bold text-sky-600 flex items-center gap-1">Kerjakan Evaluasi →</span>
+        </button>
+
+        <!-- 8. Refleksi -->
+        <button onclick="navigateTo('refleksi')" class="group text-left bg-white hover:bg-purple-50/40 p-6 rounded-2xl border border-slate-200 hover:border-purple-400 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-fuchsia-100 text-fuchsia-700 flex items-center justify-center text-2xl group-hover:scale-110 transition">💭</div>
+              <span id="badge-refleksi" class="text-xs font-bold px-2.5 py-1 rounded-full bg-fuchsia-100 text-fuchsia-700">Jurnal Siswa</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-800 group-hover:text-fuchsia-700">8. Refleksi Belajar</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1.5 leading-relaxed">Tuliskan pengalaman, manfaat, dan hal baru yang kamu peroleh hari ini.</p>
+          </div>
+          <span class="mt-4 text-xs font-bold text-fuchsia-600 flex items-center gap-1">Isi Refleksi →</span>
+        </button>
+
+        <!-- 9. Profil & Halaman Penutup -->
+        <button onclick="navigateTo('penutup')" class="group text-left bg-gradient-to-br from-blue-600 to-purple-700 text-white p-6 rounded-2xl shadow-md hover:shadow-xl transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center text-2xl group-hover:scale-110 transition">🏆</div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-white/20">Sertifikat & Profil</span>
+            </div>
+            <h3 class="text-lg font-bold">9. Penutup & Profil</h3>
+            <p class="text-xs sm:text-sm text-blue-100 mt-1.5 leading-relaxed">Lihat ringkasan materi, Badge DIGITAL WORD MASTER, sertifikat, dan profil pengembang.</p>
+          </div>
+          <span class="mt-4 text-xs font-bold text-sky-200 flex items-center gap-1">Lihat Pencapaian →</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         3A. PETUNJUK PENGGUNAAN
+    ========================================================================= -->
+    <section id="view-petunjuk" class="hidden max-w-5xl mx-auto px-4 sm:px-6 py-8 animate-page">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center text-2xl">🧭</div>
+          <div>
+            <h2 class="text-2xl font-extrabold text-slate-800">Petunjuk Penggunaan Media</h2>
+            <p class="text-sm text-slate-500">Ikuti panduan berikut agar pembelajaran berjalan maksimal dan menyenangkan.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+          <div class="p-5 rounded-2xl bg-blue-50/70 border border-blue-100 flex gap-4">
+            <span class="w-8 h-8 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center shrink-0">1</span>
+            <div>
+              <h3 class="font-bold text-slate-800 mb-1">Pahami Tujuan & Materi</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Mulailah dengan membaca <strong>Tujuan Pembelajaran</strong> lalu pelajari ke-9 submateri secara berurutan. Jawab <em>Pertanyaan Pemahaman</em> di bagian bawah setiap submateri untuk menandai materi selesai.</p>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-purple-50/70 border border-purple-100 flex gap-4">
+            <span class="w-8 h-8 rounded-full bg-purple-600 text-white font-bold flex items-center justify-center shrink-0">2</span>
+            <div>
+              <h3 class="font-bold text-slate-800 mb-1">Eksplorasi Ribbon Interaktif</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Buka menu <strong>Eksplorasi Fitur</strong> dan klik setiap ikon yang berkedip pada antarmuka Microsoft Word untuk mempelajari fungsi, shortcut keyboard, dan contohnya.</p>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-indigo-50/70 border border-indigo-100 flex gap-4">
+            <span class="w-8 h-8 rounded-full bg-indigo-600 text-white font-bold flex items-center justify-center shrink-0">3</span>
+            <div>
+              <h3 class="font-bold text-slate-800 mb-1">Praktik di Simulasi & Game</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Gunakan <strong>Simulasi Interaktif</strong> untuk mengetik dan memformat dokumen secara langsung. Asah kemampuanmu melalui 3 permainan seru di menu <strong>Game Edukasi</strong>.</p>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-100 flex gap-4">
+            <span class="w-8 h-8 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center shrink-0">4</span>
+            <div>
+              <h3 class="font-bold text-slate-800 mb-1">Evaluasi, Refleksi & Sertifikat</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Kerjakan 10 soal <strong>Evaluasi</strong>, isi lembar <strong>Refleksi</strong>, dan klaim penghargaan <strong>DIGITAL WORD MASTER</strong> pada Halaman Penutup.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap justify-between items-center gap-3 pt-4 border-t border-slate-100">
+          <button onclick="navigateTo('menu')" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition">← Kembali ke Menu</button>
+          <button onclick="navigateTo('tujuan')" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 text-white font-bold text-sm shadow-md hover:opacity-95 transition">Lanjut ke Tujuan Pembelajaran →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         3B. TUJUAN PEMBELAJARAN
+    ========================================================================= -->
+    <section id="view-tujuan" class="hidden max-w-5xl mx-auto px-4 sm:px-6 py-8 animate-page">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-6 border-b border-slate-100">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center text-2xl">🎯</div>
+            <div>
+              <h2 class="text-2xl font-extrabold text-slate-800">Tujuan Pembelajaran</h2>
+              <p class="text-sm text-slate-500">Fase E • Elemen Literasi Digital • Alokasi Waktu 2 × 45 Menit</p>
+            </div>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-xl bg-blue-50 text-blue-700 font-bold text-xs border border-blue-200">Aplikasi: Microsoft Word</span>
+        </div>
+
+        <p class="text-sm sm:text-base text-slate-600 mb-6">Setelah mengikuti rangkaian kegiatan pada media pembelajaran interaktif ini, peserta didik diharapkan mampu:</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+          <div class="p-4 rounded-2xl border border-slate-200 hover:border-blue-400 bg-slate-50/60 flex items-start gap-3.5 transition">
+            <span class="w-8 h-8 rounded-xl bg-blue-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">01</span>
+            <p class="text-sm font-medium text-slate-700 pt-1">Menjelaskan pengertian dan manfaat aplikasi pengolah kata dalam kehidupan akademik maupun dunia kerja.</p>
+          </div>
+          <div class="p-4 rounded-2xl border border-slate-200 hover:border-purple-400 bg-slate-50/60 flex items-start gap-3.5 transition">
+            <span class="w-8 h-8 rounded-xl bg-purple-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">02</span>
+            <p class="text-sm font-medium text-slate-700 pt-1">Mengidentifikasi fungsi berbagai ikon dan menu pada antarmuka aplikasi pengolah kata (Microsoft Word).</p>
+          </div>
+          <div class="p-4 rounded-2xl border border-slate-200 hover:border-blue-400 bg-slate-50/60 flex items-start gap-3.5 transition">
+            <span class="w-8 h-8 rounded-xl bg-blue-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">03</span>
+            <p class="text-sm font-medium text-slate-700 pt-1">Menggunakan fitur pengelolaan dokumen (membuat, membuka, menyimpan, mengekspor PDF, dan mencetak).</p>
+          </div>
+          <div class="p-4 rounded-2xl border border-slate-200 hover:border-purple-400 bg-slate-50/60 flex items-start gap-3.5 transition">
+            <span class="w-8 h-8 rounded-xl bg-purple-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">04</span>
+            <p class="text-sm font-medium text-slate-700 pt-1">Menggunakan fitur pengaturan format teks (jenis huruf, ukuran, gaya, warna) dan pengaturan paragraf.</p>
+          </div>
+          <div class="p-4 rounded-2xl border border-slate-200 hover:border-blue-400 bg-slate-50/60 flex items-start gap-3.5 transition">
+            <span class="w-8 h-8 rounded-xl bg-blue-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">05</span>
+            <p class="text-sm font-medium text-slate-700 pt-1">Menyisipkan objek pendukung dokumen berupa tabel, gambar, header/footer, dan nomor halaman.</p>
+          </div>
+          <div class="p-4 rounded-2xl border border-slate-200 hover:border-purple-400 bg-slate-50/60 flex items-start gap-3.5 transition">
+            <span class="w-8 h-8 rounded-xl bg-purple-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">06</span>
+            <p class="text-sm font-medium text-slate-700 pt-1">Menghasilkan dokumen digital yang rapi, efektif, aman, dan mematuhi prinsip etika digital.</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap justify-between items-center gap-3 pt-4 border-t border-slate-100">
+          <button onclick="navigateTo('menu')" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition">← Menu Utama</button>
+          <button onclick="navigateTo('materi')" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 text-white font-bold text-sm shadow-md hover:opacity-95 transition">Mulai Belajar Materi →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         4. MATERI PEMBELAJARAN (9 SUBMATERI INTERAKTIF)
+    ========================================================================= -->
+    <section id="view-materi" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-8 animate-page">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Sidebar Daftar 9 Submateri -->
+        <aside class="lg:col-span-4 bg-white rounded-3xl p-5 border border-slate-200 shadow-sm h-fit">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-lg font-extrabold text-slate-800">📚 Daftar Submateri</h2>
+            <span id="sidebar-materi-progress" class="text-xs font-bold px-2.5 py-1 rounded-full bg-blue-100 text-blue-700">0/9</span>
+          </div>
+          <div id="materi-nav-list" class="space-y-2">
+            <!-- Dirender via JS -->
+          </div>
+        </aside>
+
+        <!-- Konten Detail Submateri -->
+        <div class="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+          <div id="materi-content-area">
+            <!-- Dirender via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         5. FITUR EKSPLORASI INTERAKTIF (12 HOTSPOT RIBBON WORD)
+    ========================================================================= -->
+    <section id="view-eksplorasi" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-8 animate-page">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-700 text-xs font-bold">Laboratorium Antarmuka</span>
+            <h2 class="text-2xl font-extrabold text-slate-800 mt-1">🔍 Eksplorasi Interaktif Perkakas Word</h2>
+            <p class="text-sm text-slate-500">Klik 12 tombol/hotspot perkakas pada simulasi Ribbon di bawah ini untuk melihat fungsi dan contoh penggunaannya.</p>
+          </div>
+          <div class="bg-blue-50 border border-blue-200 px-4 py-2 rounded-2xl text-right">
+            <span class="text-xs text-slate-500 block">Fitur Dieksplorasi</span>
+            <span id="eksplorasi-counter" class="text-lg font-extrabold text-blue-700">0 / 12 Fitur</span>
+          </div>
+        </div>
+
+        <!-- Mockup Ribbon Microsoft Word Interaktif -->
+        <div class="rounded-2xl border-2 border-slate-300 overflow-hidden shadow-md mb-6 bg-slate-100">
+          <!-- Title Bar Word -->
+          <div class="bg-gradient-to-r from-blue-700 to-indigo-800 text-white px-4 py-2 flex items-center justify-between text-xs">
+            <div class="flex items-center gap-2 font-bold">
+              <span class="bg-white text-blue-700 px-1.5 py-0.5 rounded font-black">W</span>
+              <span>Tugas_Akhir_Informatika.docx - Microsoft Word</span>
+            </div>
+            <span class="text-blue-200 hidden sm:inline">Klik ikon pada Ribbon di bawah ↓</span>
+          </div>
+
+          <!-- Ribbon Tabs Header -->
+          <div class="bg-white border-b border-slate-200 px-4 pt-2 flex gap-4 text-xs font-bold text-slate-600">
+            <span class="pb-2 border-b-2 border-blue-600 text-blue-700">Home</span>
+            <span class="pb-2 border-b-2 border-purple-600 text-purple-700">Insert</span>
+            <span class="pb-2 border-b-2 border-indigo-600 text-indigo-700">Layout</span>
+          </div>
+
+          <!-- Area Grup Ikon Hotspot (12 Fitur Wajib) -->
+          <div class="p-4 bg-slate-50 grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Grup 1: Font (Home) -->
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-blue-600 mb-2.5 text-center border-b pb-1">Tab Home • Grup Font</p>
+              <div class="grid grid-cols-3 gap-2">
+                <button onclick="inspectFeature('bold')" id="hotspot-bold" class="hotspot-btn p-2.5 rounded-xl border border-slate-200 hover:border-blue-500 hover:bg-blue-50 flex flex-col items-center gap-1 transition">
+                  <span class="font-black text-base text-slate-800">B</span>
+                  <span class="text-[11px] font-semibold text-slate-600">Bold</span>
+                </button>
+                <button onclick="inspectFeature('italic')" id="hotspot-italic" class="hotspot-btn p-2.5 rounded-xl border border-slate-200 hover:border-blue-500 hover:bg-blue-50 flex flex-col items-center gap-1 transition">
+                  <span class="font-serif italic font-bold text-base text-slate-800">I</span>
+                  <span class="text-[11px] font-semibold text-slate-600">Italic</span>
+                </button>
+                <button onclick="inspectFeature('underline')" id="hotspot-underline" class="hotspot-btn p-2.5 rounded-xl border border-slate-200 hover:border-blue-500 hover:bg-blue-50 flex flex-col items-center gap-1 transition">
+                  <span class="underline font-bold text-base text-slate-800">U</span>
+                  <span class="text-[11px] font-semibold text-slate-600">Underline</span>
+                </button>
+                <button onclick="inspectFeature('fontsize')" id="hotspot-fontsize" class="hotspot-btn p-2.5 rounded-xl border border-slate-200 hover:border-blue-500 hover:bg-blue-50 flex flex-col items-center gap-1 transition">
+                  <span class="font-bold text-sm text-blue-700">12▾</span>
+                  <span class="text-[11px] font-semibold text-slate-600">Font Size</span>
+                </button>
+                <button onclick="inspectFeature('fontcolor')" id="hotspot-fontcolor" class="hotspot-btn p-2.5 rounded-xl border border-slate-200 hover:border-blue-500 hover:bg-blue-50 flex flex-col items-center gap-1 transition col-span-2">
+                  <span class="font-extrabold text-base text-rose-600 border-b-4 border-rose-500 leading-none px-1">A</span>
+                  <span class="text-[11px] font-semibold text-slate-600">Font Color</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Grup 2: Paragraph (Home) -->
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-purple-600 mb-2.5 text-center border-b pb-1">Tab Home • Grup Paragraph</p>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button onclick="inspectFeature('alignment')" id="hotspot-alignment" class="hotspot-btn p-3 rounded-xl border border-slate-200 hover:border-purple-500 hover:bg-purple-50 flex flex-col items-center gap-1.5 transition">
+                  <svg class="w-6 h-6 text-purple-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 10h10M4 14h16M4 18h10"/></svg>
+                  <span class="text-xs font-semibold text-slate-700 text-center">Text Alignment</span>
+                </button>
+                <button onclick="inspectFeature('bullets')" id="hotspot-bullets" class="hotspot-btn p-3 rounded-xl border border-slate-200 hover:border-purple-500 hover:bg-purple-50 flex flex-col items-center gap-1.5 transition">
+                  <svg class="w-6 h-6 text-purple-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+                  <span class="text-xs font-semibold text-slate-700 text-center">Bullets & Numbering</span>
+                </button>
+              </div>
+              <div class="mt-3 p-2.5 rounded-lg bg-purple-50/70 text-[11px] text-purple-800 text-center">
+                Mengatur kerapian alinea & daftar rincian teks.
+              </div>
+            </div>
+
+            <!-- Grup 3: Insert & Layout -->
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 mb-2.5 text-center border-b pb-1">Tab Insert & Layout</p>
+              <div class="grid grid-cols-3 gap-2">
+                <button onclick="inspectFeature('table')" id="hotspot-table" class="hotspot-btn p-2.5 rounded-xl border border-slate-200 hover:border-indigo-500 hover:bg-indigo-50 flex flex-col items-center gap-1 transition">
+                  <span class="text-base">▦</span>
+                  <span class="text-[10px] font-semibold text-slate-700 text-center">Insert Table</span>
+                </button>
+                <button onclick="inspectFeature('picture')" id="hotspot-picture" class="hotspot-btn p-2.5 rounded-xl border border-slate-200 hover:border-indigo-500 hover:bg-indigo-50 flex flex-col items-center gap-1 transition">
+                  <span class="text-base">🖼️</span>
+                  <span class="text-[10px] font-semibold text-slate-700 text-center">Insert Picture</span>
+                </button>
+                <button onclick="inspectFeature('pagenumber')" id="hotspot-pagenumber" class="hotspot-btn p-2.5 rounded-xl border border-slate-200 hover:border-indigo-500 hover:bg-indigo-50 flex flex-col items-center gap-1 transition">
+                  <span class="text-base font-bold text-indigo-700">#1</span>
+                  <span class="text-[10px] font-semibold text-slate-700 text-center">Page Number</span>
+                </button>
+                <button onclick="inspectFeature('headerfooter')" id="hotspot-headerfooter" class="hotspot-btn p-2.5 rounded-xl border border-slate-200 hover:border-indigo-500 hover:bg-indigo-50 flex flex-col items-center gap-1 transition col-span-2">
+                  <span class="text-base">📑</span>
+                  <span class="text-[10px] font-semibold text-slate-700 text-center">Header & Footer</span>
+                </button>
+                <button onclick="inspectFeature('margins')" id="hotspot-margins" class="hotspot-btn p-2.5 rounded-xl border border-slate-200 hover:border-indigo-500 hover:bg-indigo-50 flex flex-col items-center gap-1 transition">
+                  <span class="text-base">📐</span>
+                  <span class="text-[10px] font-semibold text-slate-700 text-center">Margins</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel Inspektor Detail Fitur -->
+        <div id="inspector-panel" class="rounded-2xl bg-gradient-to-r from-blue-50 via-indigo-50 to-purple-50 border border-blue-200 p-6 transition-all">
+          <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div class="space-y-2 max-w-3xl">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="insp-tab" class="px-2.5 py-0.5 rounded-md bg-blue-600 text-white text-xs font-bold">Pilih Ikon</span>
+                <span id="insp-shortcut" class="px-2.5 py-0.5 rounded-md bg-white border border-slate-300 text-slate-700 text-xs font-mono font-bold">Shortcut: -</span>
+              </div>
+              <h3 id="insp-title" class="text-xl font-extrabold text-slate-800">Klik Salah Satu Ikon pada Ribbon di Atas</h3>
+              <p id="insp-desc" class="text-sm text-slate-600 leading-relaxed">Setiap ikon pada Microsoft Word memiliki fungsi spesifik untuk mempercepat penyusunan dokumen digital. Silakan klik ikon mana saja untuk melihat penjelasan dan contoh penerapannya.</p>
+              <div id="insp-example-box" class="hidden mt-3 p-3.5 rounded-xl bg-white border border-purple-200">
+                <p class="text-xs font-bold text-purple-700 uppercase mb-1">💡 Contoh Penggunaan Nyata:</p>
+                <p id="insp-example" class="text-sm text-slate-700"></p>
+              </div>
+            </div>
+            <div id="insp-visual-preview" class="w-full md:w-56 p-4 rounded-2xl bg-white border border-slate-200 shadow-xs text-center shrink-0">
+              <span class="text-3xl block mb-1">👆</span>
+              <span class="text-xs font-semibold text-slate-500">Pratinjau Visual Fitur</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-between items-center mt-6 pt-4 border-t border-slate-100">
+          <button onclick="navigateTo('materi')" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50">← Kembali ke Materi</button>
+          <button onclick="navigateTo('simulasi')" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 text-white font-bold text-sm shadow-md">Lanjut ke Simulasi Interaktif →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         6. SIMULASI INTERAKTIF (LIVE MINI WORD PROCESSOR)
+    ========================================================================= -->
+    <section id="view-simulasi" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-8 animate-page">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Area Utama Editor Word (8 Kolom) -->
+        <div class="lg:col-span-8 bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+          <!-- Title Bar Aplikasi Simulasi -->
+          <div class="bg-gradient-to-r from-blue-700 to-purple-700 text-white px-5 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-white text-blue-700 font-black flex items-center justify-center text-sm">W</span>
+              <div>
+                <h2 class="text-sm sm:text-base font-bold leading-tight">Simulasi Pengolah Kata Interaktif</h2>
+                <p class="text-[11px] text-blue-100">Ketik teks langsung di kertas dan gunakan perkakas di bawah</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="resetSimulasiDoc()" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-semibold transition">Reset Kertas</button>
+              <button onclick="downloadSimulasiDoc()" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold shadow-xs transition">💾 Unduh Hasil</button>
+            </div>
+          </div>
+
+          <!-- Toolbar Pemformatan Fungsional -->
+          <div class="bg-slate-100 border-b border-slate-200 p-2.5 flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <!-- Ukuran Huruf -->
+            <div class="flex items-center gap-1 bg-white border border-slate-300 rounded-lg px-2 py-1">
+              <label for="sim-font-size" class="text-[11px] font-bold text-slate-500">Size:</label>
+              <select id="sim-font-size" onchange="applySimFontSize(this.value)" class="text-xs font-bold text-slate-800 outline-none bg-transparent cursor-pointer">
+                <option value="2">10 pt</option>
+                <option value="3" selected>12 pt</option>
+                <option value="4">14 pt</option>
+                <option value="5">18 pt</option>
+                <option value="6">24 pt</option>
+              </select>
+            </div>
+
+            <!-- Bold, Italic, Underline -->
+            <div class="flex items-center bg-white border border-slate-300 rounded-lg overflow-hidden">
+              <button onclick="execSimCmd('bold')" title="Bold (Tebal)" class="px-3 py-1.5 hover:bg-blue-50 active:bg-blue-100 font-black text-sm text-slate-800 border-r border-slate-200">B</button>
+              <button onclick="execSimCmd('italic')" title="Italic (Miring)" class="px-3 py-1.5 hover:bg-blue-50 active:bg-blue-100 font-serif italic font-bold text-sm text-slate-800 border-r border-slate-200">I</button>
+              <button onclick="execSimCmd('underline')" title="Underline (Garis Bawah)" class="px-3 py-1.5 hover:bg-blue-50 active:bg-blue-100 underline font-bold text-sm text-slate-800">U</button>
+            </div>
+
+            <!-- Perataan Paragraf -->
+            <div class="flex items-center bg-white border border-slate-300 rounded-lg overflow-hidden">
+              <button onclick="execSimCmd('justifyLeft')" title="Rata Kiri (Align Left)" class="px-2.5 py-1.5 hover:bg-purple-50 text-xs font-bold text-slate-700 border-r border-slate-200">⬅ Kiri</button>
+              <button onclick="execSimCmd('justifyCenter')" title="Rata Tengah (Center)" class="px-2.5 py-1.5 hover:bg-purple-50 text-xs font-bold text-slate-700 border-r border-slate-200">↔ Tengah</button>
+              <button onclick="execSimCmd('justifyRight')" title="Rata Kanan (Align Right)" class="px-2.5 py-1.5 hover:bg-purple-50 text-xs font-bold text-slate-700 border-r border-slate-200">➡ Kanan</button>
+              <button onclick="execSimCmd('justifyFull')" title="Rata Kiri-Kanan (Justify)" class="px-2.5 py-1.5 hover:bg-purple-50 text-xs font-bold text-slate-700">☰ Justify</button>
+            </div>
+
+            <!-- Sisipkan Judul & Tabel -->
+            <button onclick="insertSimTitle()" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs transition">
+              + Sisipkan Judul
+            </button>
+            <button onclick="insertSimTable()" class="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold shadow-xs transition">
+              + Tambah Tabel
+            </button>
+          </div>
+
+          <!-- Area Kerja Kertas Dokumen -->
+          <div class="bg-slate-200/80 p-4 sm:p-8 flex-1 overflow-y-auto">
+            <div id="sim-editor" contenteditable="true" oninput="trackSimTyping()" class="word-paper max-w-2xl mx-auto p-6 sm:p-10 rounded-sm text-slate-800 text-base">
+              <p>Ketik teks laporan atau catatan Informatika kamu di sini...</p>
+              <p>Blok teks lalu klik tombol <b>B</b>, <i>I</i>, <u>U</u>, ubah ukuran huruf, atur perataan paragraf, atau sisipkan judul dan tabel menggunakan toolbar di atas!</p>
+            </div>
+          </div>
+
+          <!-- Status Bar Bawah -->
+          <div class="bg-blue-800 text-white px-4 py-1.5 text-[11px] flex justify-between items-center">
+            <span>Halaman 1 dari 1 • Bahasa Indonesia</span>
+            <span id="sim-word-count">Jumlah Kata: 28</span>
+          </div>
+        </div>
+
+        <!-- Panel Misi Praktik Simulasi (4 Kolom) -->
+        <div class="lg:col-span-4 space-y-5">
+          <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+            <h3 class="text-lg font-extrabold text-slate-800 mb-1">🎯 Misi Praktik Simulasi</h3>
+            <p class="text-xs text-slate-500 mb-4">Cobalah semua perkakas di samping untuk menyelesaikan tantangan praktik!</p>
+
+            <ul class="space-y-2.5 text-xs sm:text-sm" id="sim-missions-list">
+              <li id="mission-type" class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-2.5">
+                <span class="mission-icon">⬜</span>
+                <span>Mengetik atau mengedit teks dokumen</span>
+              </li>
+              <li id="mission-title" class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-2.5">
+                <span class="mission-icon">⬜</span>
+                <span>Menyisipkan Judul Dokumen</span>
+              </li>
+              <li id="mission-format" class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-2.5">
+                <span class="mission-icon">⬜</span>
+                <span>Menggunakan Bold / Italic / Underline</span>
+              </li>
+              <li id="mission-size" class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-2.5">
+                <span class="mission-icon">⬜</span>
+                <span>Mengubah Ukuran Huruf (Font Size)</span>
+              </li>
+              <li id="mission-align" class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-2.5">
+                <span class="mission-icon">⬜</span>
+                <span>Mengubah Perataan Paragraf</span>
+              </li>
+              <li id="mission-table" class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-2.5">
+                <span class="mission-icon">⬜</span>
+                <span>Menambahkan Tabel Sederhana</span>
+              </li>
+            </ul>
+
+            <div id="sim-complete-banner" class="hidden mt-4 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold text-center">
+              🎉 Hebat! Semua misi praktik simulasi berhasil diselesaikan!
+            </div>
+          </div>
+
+          <div class="bg-gradient-to-br from-purple-700 to-indigo-800 rounded-3xl p-6 text-white shadow-sm">
+            <h4 class="font-bold text-base mb-2">💡 Tips Pemformatan Profesional</h4>
+            <p class="text-xs text-purple-100 leading-relaxed mb-4">
+              Gunakan perataan <strong>Center</strong> khusus untuk judul, dan <strong>Justify</strong> untuk paragraf isi makalah agar tepi kanan dan kiri terlihat rapi sejajar.
+            </p>
+            <button onclick="navigateTo('game')" class="w-full py-2.5 rounded-xl bg-white text-purple-800 font-extrabold text-xs hover:bg-purple-50 transition">
+              Lanjut ke Game Edukasi →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         7. GAME EDUKASI (3 PERMAINAN INTERAKTIF)
+    ========================================================================= -->
+    <section id="view-game" class="hidden max-w-6xl mx-auto px-4 sm:px-6 py-8 animate-page">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-violet-100 text-violet-700 text-xs font-bold">Arena Bermain & Belajar</span>
+            <h2 class="text-2xl font-extrabold text-slate-800 mt-1">🎮 Game Edukasi Digital Word</h2>
+            <p class="text-sm text-slate-500">Pilih dan selesaikan 3 permainan interaktif di bawah ini untuk menguji penguasaan fiturmu!</p>
+          </div>
+          <div class="bg-purple-50 border border-purple-200 px-4 py-2 rounded-2xl">
+            <span class="text-xs text-slate-500 block">Total Skor Game</span>
+            <span id="total-game-score" class="text-xl font-extrabold text-purple-700">0 Poin</span>
+          </div>
+        </div>
+
+        <!-- Tab Selector 3 Game -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+          <button onclick="switchGameTab(1)" id="tab-game-1" class="p-4 rounded-2xl border-2 border-blue-600 bg-blue-50 text-left transition">
+            <div class="flex items-center justify-between">
+              <span class="text-xl">🎯</span>
+              <span id="score-game-1" class="text-xs font-bold px-2 py-0.5 rounded-full bg-blue-600 text-white">0/60</span>
+            </div>
+            <h3 class="font-bold text-slate-800 mt-1">Game 1: Tebak Ikon</h3>
+            <p class="text-xs text-slate-500">Tebak fungsi ikon perkakas Word</p>
+          </button>
+
+          <button onclick="switchGameTab(2)" id="tab-game-2" class="p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-purple-400 text-left transition">
+            <div class="flex items-center justify-between">
+              <span class="text-xl">🔗</span>
+              <span id="score-game-2" class="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">0/60</span>
+            </div>
+            <h3 class="font-bold text-slate-800 mt-1">Game 2: Pasangkan Fitur</h3>
+            <p class="text-xs text-slate-500">Cocokkan fitur dengan fungsinya</p>
+          </button>
+
+          <button onclick="switchGameTab(3)" id="tab-game-3" class="p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-400 text-left transition">
+            <div class="flex items-center justify-between">
+              <span class="text-xl">🛠️</span>
+              <span id="score-game-3" class="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">0/60</span>
+            </div>
+            <h3 class="font-bold text-slate-800 mt-1">Game 3: Tantangan Digital</h3>
+            <p class="text-xs text-slate-500">Perbaiki dokumen yang berantakan</p>
+          </button>
+        </div>
+
+        <!-- Area Konten Game Aktif -->
+        <div id="game-stage" class="rounded-2xl bg-slate-50 border border-slate-200 p-5 sm:p-7">
+          <!-- Dirender via JS -->
+        </div>
+
+        <div class="flex justify-between items-center mt-6 pt-4 border-t border-slate-100">
+          <button onclick="navigateTo('simulasi')" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50">← Kembali ke Simulasi</button>
+          <button onclick="navigateTo('evaluasi')" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 text-white font-bold text-sm shadow-md">Lanjut ke Evaluasi Akhir →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         8. EVALUASI (10 SOAL PILIHAN GANDA + PEMBAHASAN + PREDIKAT)
+    ========================================================================= -->
+    <section id="view-evaluasi" class="hidden max-w-4xl mx-auto px-4 sm:px-6 py-8 animate-page">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-100">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-700 text-xs font-bold">Uji Kompetensi Fase E</span>
+            <h2 class="text-2xl font-extrabold text-slate-800 mt-1">📝 Evaluasi Pembelajaran</h2>
+            <p class="text-sm text-slate-500">Jawablah 10 soal pilihan ganda berikut dengan teliti (10 poin setiap jawaban benar).</p>
+          </div>
+          <div class="text-right">
+            <span class="text-xs text-slate-500 block">Terjawab</span>
+            <span id="eval-answered-count" class="text-lg font-extrabold text-blue-700">0 / 10 Soal</span>
+          </div>
+        </div>
+
+        <!-- Container Soal atau Hasil Evaluasi -->
+        <div id="evaluasi-container">
+          <!-- Dirender via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         9. REFLEKSI PEMBELAJARAN
+    ========================================================================= -->
+    <section id="view-refleksi" class="hidden max-w-4xl mx-auto px-4 sm:px-6 py-8 animate-page">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-12 h-12 rounded-2xl bg-fuchsia-100 text-fuchsia-700 flex items-center justify-center text-2xl">💭</div>
+          <div>
+            <h2 class="text-2xl font-extrabold text-slate-800">Refleksi Pembelajaran</h2>
+            <p class="text-sm text-slate-500">Tuliskan pemikiran dan pengalaman belajarmu setelah menguasai perkakas pengolah kata.</p>
+          </div>
+        </div>
+
+        <form onsubmit="saveRefleksi(event)" class="space-y-5">
+          <div>
+            <label class="block text-sm font-bold text-slate-800 mb-1.5">1. Apa hal baru yang saya pelajari hari ini?</label>
+            <textarea id="ref-q1" rows="2" required placeholder="Tuliskan pemahaman atau fitur baru yang kamu temukan..." class="w-full p-3.5 rounded-2xl border border-slate-300 focus:border-purple-600 focus:ring-2 focus:ring-purple-100 outline-none text-sm"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-sm font-bold text-slate-800 mb-1.5">2. Fitur Microsoft Word apa yang menurut saya paling bermanfaat? Mengapa?</label>
+            <textarea id="ref-q2" rows="2" required placeholder="Contoh: Fitur Styles, Table, Mail Merge, atau Page Number karena..." class="w-full p-3.5 rounded-2xl border border-slate-300 focus:border-purple-600 focus:ring-2 focus:ring-purple-100 outline-none text-sm"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-sm font-bold text-slate-800 mb-1.5">3. Apa kesulitan yang saya alami saat mempelajari materi atau mengerjakan simulasi?</label>
+            <textarea id="ref-q3" rows="2" required placeholder="Ceritakan kendala yang kamu hadapi atau tuliskan jika sudah paham seluruhnya..." class="w-full p-3.5 rounded-2xl border border-slate-300 focus:border-purple-600 focus:ring-2 focus:ring-purple-100 outline-none text-sm"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-sm font-bold text-slate-800 mb-1.5">4. Bagaimana keterampilan pengolah kata ini akan saya gunakan dalam kehidupan sehari-hari?</label>
+            <textarea id="ref-q4" rows="2" required placeholder="Contoh: Untuk menyusun makalah sekolah, proposal kegiatan OSIS, surat lamaran, dll..." class="w-full p-3.5 rounded-2xl border border-slate-300 focus:border-purple-600 focus:ring-2 focus:ring-purple-100 outline-none text-sm"></textarea>
+          </div>
+
+          <div id="refleksi-saved-box" class="hidden p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm">
+            ✅ <strong>Refleksi berhasil disimpan!</strong> Terima kasih atas kejujuran dan antusiasme belajarmu. Kamu sekarang dapat melihat Sertifikat & Badge Penghargaan di Halaman Penutup.
+          </div>
+
+          <div class="flex flex-wrap justify-between items-center gap-3 pt-4 border-t border-slate-100">
+            <button type="button" onclick="navigateTo('evaluasi')" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50">← Kembali ke Evaluasi</button>
+            <div class="flex gap-2.5">
+              <button type="submit" class="px-6 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-sm shadow-md transition">💾 Simpan Refleksi</button>
+              <button type="button" onclick="navigateTo('penutup')" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-sm shadow-md transition">Halaman Penutup 🏆 →</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         10. HALAMAN PENUTUP (SERTIFIKAT, BADGE, RINGKASAN & PROFIL PENGEMBANG)
+    ========================================================================= -->
+    <section id="view-penutup" class="hidden max-w-6xl mx-auto px-4 sm:px-6 py-8 animate-page space-y-8">
+      <!-- Sertifikat & Badge Penghargaan -->
+      <div id="certificate-printable" class="bg-white rounded-3xl p-6 sm:p-10 border-4 border-double border-blue-600 shadow-xl relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-44 h-44 bg-gradient-to-bl from-purple-100 to-transparent rounded-bl-full pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-44 h-44 bg-gradient-to-tr from-blue-100 to-transparent rounded-tr-full pointer-events-none"></div>
+
+        <div class="text-center max-w-3xl mx-auto relative z-10">
+          <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-extrabold uppercase tracking-wider mb-3">
+            <span>🎓 Sertifikat Pencapaian Literasi Digital</span>
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">SELAMAT MENYELESAIKAN PEMBELAJARAN!</h2>
+          <p class="text-sm text-slate-500 mt-1">Diberikan sebagai bentuk apresiasi atas ketuntasan belajar Informatika Kelas X (Fase E) kepada:</p>
+
+          <div class="my-5 py-3 px-6 rounded-2xl bg-gradient-to-r from-blue-50 via-indigo-50 to-purple-50 border border-blue-200 inline-block min-w-[280px]">
+            <p id="cert-student-name" class="text-2xl sm:text-3xl font-extrabold text-blue-800">Peserta Didik</p>
+            <p id="cert-student-class" class="text-xs font-bold text-purple-700 mt-0.5">Kelas X SMA/SMK</p>
+          </div>
+
+          <!-- Badge SVG DIGITAL WORD MASTER -->
+          <div class="flex flex-col items-center justify-center my-4">
+            <svg viewBox="0 0 220 150" class="w-48 h-36 drop-shadow-md" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="badgeGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#2563EB"/>
+                  <stop offset="50%" stop-color="#4F46E5"/>
+                  <stop offset="100%" stop-color="#7C3AED"/>
+                </linearGradient>
+                <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#FDE047"/>
+                  <stop offset="100%" stop-color="#F59E0B"/>
+                </linearGradient>
+              </defs>
+              <!-- Pita Bawah -->
+              <polygon points="75,105 55,145 85,132 100,145 105,105" fill="#1E40AF"/>
+              <polygon points="145,105 165,145 135,132 120,145 115,105" fill="#5B21B6"/>
+              <!-- Perisai Utama -->
+              <circle cx="110" cy="65" r="54" fill="url(#goldGrad)"/>
+              <circle cx="110" cy="65" r="47" fill="url(#badgeGrad)" stroke="#FFFFFF" stroke-width="2.5"/>
+              <!-- Bintang -->
+              <text x="110" y="36" text-anchor="middle" fill="#FDE047" font-size="13">★ ★ ★</text>
+              <text x="110" y="62" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="900" font-family="sans-serif">DIGITAL WORD</text>
+              <text x="110" y="79" text-anchor="middle" fill="#FDE047" font-size="15" font-weight="900" font-family="sans-serif">MASTER</text>
+              <text x="110" y="95" text-anchor="middle" fill="#E0E7FF" font-size="8" font-weight="bold" font-family="sans-serif">INFORMATIKA FASE E</text>
+            </svg>
+          </div>
+
+          <!-- Statistik Capaian Siswa -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mx-auto my-6">
+            <div class="p-4 rounded-2xl bg-blue-50 border border-blue-200">
+              <span class="text-xs font-semibold text-slate-500 block">Progres Modul</span>
+              <span id="cert-progress" class="text-2xl font-black text-blue-700">0%</span>
+            </div>
+            <div class="p-4 rounded-2xl bg-purple-50 border border-purple-200">
+              <span class="text-xs font-semibold text-slate-500 block">Skor Evaluasi Akhir</span>
+              <span id="cert-eval-score" class="text-2xl font-black text-purple-700">Belum Ujian</span>
+            </div>
+            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+              <span class="text-xs font-semibold text-slate-500 block">Predikat Kompetensi</span>
+              <span id="cert-predikat" class="text-lg font-black text-emerald-700">-</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-3 mt-4">
+            <button onclick="window.print()" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 text-white font-bold text-sm shadow-md hover:opacity-95 transition">
+              🖨️ Cetak / Simpan PDF Sertifikat
+            </button>
+            <button onclick="navigateTo('menu')" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition">
+              Kembali ke Menu Utama
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ringkasan Materi & Profil Pengembang -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Ringkasan Materi Inti -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+          <h3 class="text-xl font-extrabold text-slate-800 mb-4 flex items-center gap-2">
+            <span>📌</span> Ringkasan Materi Inti
+          </h3>
+          <ul class="space-y-3 text-xs sm:text-sm text-slate-600">
+            <li class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <strong class="text-blue-700">1. Aplikasi Pengolah Kata:</strong> Perangkat lunak (seperti Microsoft Word) untuk membuat, menyunting, memformat, dan mencetak dokumen berbasis teks secara efisien.
+            </li>
+            <li class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <strong class="text-purple-700">2. Antarmuka & Ribbon:</strong> Terdiri atas Title Bar, Tab Menu (File, Home, Insert, Layout, Review), Ruler, Area Kerja Dokumen, dan Status Bar.
+            </li>
+            <li class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <strong class="text-blue-700">3. Pemformatan Teks & Paragraf:</strong> Menggunakan Font, Size, Bold/Italic/Underline, Text Alignment (Left, Center, Right, Justify), Line Spacing, serta Bullets & Numbering.
+            </li>
+            <li class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <strong class="text-purple-700">4. Objek & Tata Letak Halaman:</strong> Penyisipan Tabel, Gambar, Header/Footer, Nomor Halaman, serta pengaturan Margin, Orientasi (Portrait/Landscape), dan ukuran kertas.
+            </li>
+            <li class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <strong class="text-blue-700">5. Etika & Keamanan Digital:</strong> Menghindari plagiarisme dengan sitasi sumber, melindungi file sensitif dengan kata sandi (Encrypt with Password), serta menjaga kerahasiaan data pribadi.
+            </li>
+          </ul>
+        </div>
+
+        <!-- Profil Pengembang -->
+        <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold">Informasi Akademik</span>
+            <h3 class="text-xl font-extrabold text-slate-800 mt-2 mb-4">👨‍🏫 Profil Pengembang Media</h3>
+
+            <div class="flex items-center gap-4 p-4 rounded-2xl bg-gradient-to-r from-blue-50 to-purple-50 border border-blue-100 mb-4">
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-600 to-purple-600 text-white font-black text-xl flex items-center justify-center shrink-0">
+                ID
+              </div>
+              <div>
+                <h4 class="font-bold text-slate-800">Tim Pengembang EduTech Informatika</h4>
+                <p class="text-xs text-slate-500">Instructional Designer & Guru Informatika SMA/SMK</p>
+              </div>
+            </div>
+
+            <div class="space-y-2.5 text-xs sm:text-sm text-slate-600">
+              <div class="flex justify-between py-1.5 border-b border-slate-100">
+                <span class="text-slate-400">Mata Pelajaran</span>
+                <span class="font-bold text-slate-800">Informatika (Kelas X)</span>
+              </div>
+              <div class="flex justify-between py-1.5 border-b border-slate-100">
+                <span class="text-slate-400">Fase / Elemen</span>
+                <span class="font-bold text-slate-800">Fase E / Literasi Digital</span>
+              </div>
+              <div class="flex justify-between py-1.5 border-b border-slate-100">
+                <span class="text-slate-400">Alokasi Waktu</span>
+                <span class="font-bold text-slate-800">2 × 45 Menit</span>
+              </div>
+              <div class="flex justify-between py-1.5 border-b border-slate-100">
+                <span class="text-slate-400">Teknologi Web</span>
+                <span class="font-bold text-slate-800">HTML5, CSS3, Vanilla JS (Offline)</span>
+              </div>
+            </div>
+          </div>
+
+          <button onclick="resetAllProgress()" class="mt-6 w-full py-2.5 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-bold transition">
+            🔄 Reset Seluruh Data Peserta Didik
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL NOTIFIKASI / PESAN CUSTOM (PENGGANTI ALERT) ==================== -->
+  <div id="custom-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 animate-page">
+      <div class="flex items-center gap-3 mb-3">
+        <span id="modal-icon" class="text-2xl">💡</span>
+        <h3 id="modal-title" class="text-lg font-extrabold text-slate-800">Informasi</h3>
+      </div>
+      <p id="modal-body" class="text-sm text-slate-600 leading-relaxed mb-5"></p>
+      <div class="flex justify-end gap-2">
+        <button id="modal-cancel-btn" onclick="closeModal()" class="hidden px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-50">Batal</button>
+        <button id="modal-confirm-btn" onclick="closeModal()" class="px-5 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 text-white text-xs font-bold shadow-sm">Mengerti</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIKA INTERAKTIF LENGKAP ==================== -->
+  <script>
+    /* ============================================================================
+       1. STATE MANAGEMENT & LOCALSTORAGE
+    ============================================================================ */
+    const DEFAULT_STATE = {
+      studentName: '',
+      studentClass: 'X',
+      currentView: 'landing',
+      currentMateriIndex: 0,
+      completedMateri: [],      // array of index 0..8
+      exploredFeatures: [],     // array of feature keys (12 items)
+      simMissions: {
+        type: false,
+        title: false,
+        format: false,
+        size: false,
+        align: false,
+        table: false
+      },
+      gameScores: {
+        g1: 0,
+        g2: 0,
+        g3: 0
+      },
+      evalSubmitted: false,
+      evalAnswers: {},
+      evalScore: 0,
+      refleksiSaved: false,
+      refleksiData: { q1: '', q2: '', q3: '', q4: '' }
+    };
+
+    let appState = loadState();
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem('digital_word_skills_state_v1');
+        if (saved) {
+          return { ...DEFAULT_STATE, ...JSON.parse(saved) };
+        }
+      } catch (e) {
+        console.warn('LocalStorage tidak tersedia, menggunakan state memori.');
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem('digital_word_skills_state_v1', JSON.stringify(appState));
+      } catch (e) {}
+      updateGlobalProgressUI();
+    }
+
+    /* ============================================================================
+       2. WEB AUDIO API SYNTHESIZER (MUSIK LATAR & SFX 100% OFFLINE)
+    ============================================================================ */
+    let audioCtx = null;
+    let isAudioPlaying = false;
+    let bgmInterval = null;
+
+    function initAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playTone(freq, duration = 0.25, type = 'sine', vol = 0.04) {
+      if (!isAudioPlaying || !audioCtx) return;
+      try {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function playSfx(kind) {
+      if (!isAudioPlaying) return;
+      initAudioContext();
+      if (kind === 'click') playTone(520, 0.08, 'triangle', 0.05);
+      if (kind === 'success') {
+        playTone(523.25, 0.14, 'sine', 0.06);
+        setTimeout(() => playTone(659.25, 0.22, 'sine', 0.06), 110);
+      }
+      if (kind === 'error') {
+        playTone(240, 0.18, 'sawtooth', 0.04);
+      }
+    }
+
+    function toggleAudio() {
+      initAudioContext();
+      isAudioPlaying = !isAudioPlaying;
+
+      const landingBtn = document.getElementById('landing-audio-text');
+      const navIcon = document.getElementById('nav-audio-icon');
+
+      if (isAudioPlaying) {
+        if (landingBtn) landingBtn.textContent = '🔊 Musik Latar: Aktif';
+        if (navIcon) navIcon.innerHTML = '🔊 <span class="hidden lg:inline text-xs">Audio On</span>';
+        startAmbientMusic();
+        playSfx('success');
+      } else {
+        if (landingBtn) landingBtn.textContent = '🔇 Musik Latar: Nonaktif';
+        if (navIcon) navIcon.innerHTML = '🔇 <span class="hidden lg:inline text-xs">Audio Off</span>';
+        stopAmbientMusic();
+      }
+    }
+
+    function startAmbientMusic() {
+      stopAmbientMusic();
+      // Melodi pentatonik lembut menenangkan untuk belajar
+      const notes = [261.63, 293.66, 329.63, 392.00, 440.00, 392.00, 329.63, 293.66];
+      let step = 0;
+      bgmInterval = setInterval(() => {
+        if (!isAudioPlaying) return;
+        playTone(notes[step % notes.length], 0.9, 'sine', 0.025);
+        step++;
+      }, 950);
+    }
+
+    function stopAmbientMusic() {
+      if (bgmInterval) {
+        clearInterval(bgmInterval);
+        bgmInterval = null;
+      }
+    }
+
+    /* ============================================================================
+       3. DATA KONTEN PEMBELAJARAN (9 SUBMATERI)
+    ============================================================================ */
+    const MATERI_DATA = [
+      {
+        title: '1. Pengertian & Manfaat Aplikasi Pengolah Kata',
+        badge: 'Konsep Dasar',
+        summary: 'Aplikasi pengolah kata (Word Processor) adalah perangkat lunak yang dirancang khusus untuk membuat, menyunting, memformat, menyimpan, dan mencetak dokumen berbasis teks secara digital.',
+        points: [
+          'Efisiensi Penyuntingan: Kesalahan ketik dapat diperbaiki seketika tanpa mengulang dari awal seperti mesin tik manual.',
+          'Pemformatan Profesional: Mendukung variasi jenis huruf, warna, tabel, grafik, hingga daftar isi otomatis.',
+          'Kolaborasi & Berbagi: Dokumen digital mudah dikirim melalui email, cloud, maupun dikonversi ke format PDF.'
+        ],
+        example: 'Menyusun makalah tugas kelompok Informatika, membuat surat resmi OSIS, laporan praktikum, hingga proposal kegiatan sekolah.',
+        extraTitle: '💡 Tahukah Kamu? Evolusi Pengolah Kata',
+        extraText: 'Sebelum adanya Microsoft Word, manusia menggunakan mesin tik mekanik. Kini, pengolah kata modern tidak hanya berjalan secara lokal (desktop), tetapi juga mendukung kolaborasi real-time berbasis komputasi awan (cloud).',
+        svgIllustration: `
+          <svg viewBox="0 0 360 150" class="w-full max-w-md mx-auto">
+            <rect x="20" y="20" width="120" height="110" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+            <text x="80" y="55" text-anchor="middle" font-size="24">⌨️</text>
+            <text x="80" y="82" text-anchor="middle" font-size="11" font-weight="bold" fill="#1E40AF">Input Teks & Data</text>
+            <text x="80" y="98" text-anchor="middle" font-size="9" fill="#64748B">Pengetikan Cepat</text>
+            <path d="M150 75 L205 75" stroke="#7C3AED" stroke-width="3" stroke-dasharray="4 3"/>
+            <polygon points="205,70 215,75 205,80" fill="#7C3AED"/>
+            <rect x="220" y="20" width="120" height="110" rx="12" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2"/>
+            <text x="280" y="55" text-anchor="middle" font-size="24">📄</text>
+            <text x="280" y="82" text-anchor="middle" font-size="11" font-weight="bold" fill="#5B21B6">Dokumen Rapi</text>
+            <text x="280" y="98" text-anchor="middle" font-size="9" fill="#64748B">Siap Cetak / PDF</text>
+          </svg>`,
+        quiz: {
+          question: 'Manakah keunggulan utama aplikasi pengolah kata digital dibandingkan mesin tik konvensional?',
+          options: [
+            'Hanya bisa digunakan saat terhubung ke internet',
+            'Teks dapat disunting, diformat, dan disimpan ulang dengan mudah tanpa mengetik ulang',
+            'Tidak memerlukan perangkat komputer maupun layar monitor'
+          ],
+          correct: 1
+        }
+      },
+      {
+        title: '2. Mengenal Antarmuka Microsoft Word',
+        badge: 'Antarmuka',
+        summary: 'Memahami tata letak layar kerja Microsoft Word membantu peserta didik menemukan perkakas dengan cepat dan bekerja lebih produktif.',
+        points: [
+          'Quick Access Toolbar & Title Bar: Menampilkan ikon akses cepat (Save, Undo, Redo) serta nama file dokumen yang sedang aktif.',
+          'Ribbon: Panel utama berisi kumpulan tab (Home, Insert, Layout, dll.) yang dikelompokkan berdasarkan fungsi.',
+          'Ruler (Mistar): Mengatur batas margin kiri-kanan serta indentasi paragraf secara visual.',
+          'Document Area & Status Bar: Lembar putih tempat mengetik serta bilah bawah yang menampilkan jumlah halaman dan jumlah kata.'
+        ],
+        example: 'Melihat bagian kiri bawah Status Bar (misal: "Words: 540") untuk memastikan esai sudah memenuhi syarat minimal 500 kata dari guru.',
+        extraTitle: '⌨️ Tips Cepat: Menyembunyikan/Menampilkan Ribbon',
+        extraText: 'Jika layar laptop terasa sempit saat mengetik, tekan kombinasi tombol Ctrl + F1 untuk melipat sementara tampilan Ribbon agar area kertas terlihat lebih luas!',
+        svgIllustration: `
+          <svg viewBox="0 0 380 165" class="w-full max-w-md mx-auto">
+            <rect x="10" y="10" width="360" height="145" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+            <rect x="10" y="10" width="360" height="22" rx="8" fill="#1E40AF"/>
+            <text x="190" y="25" text-anchor="middle" fill="#FFF" font-size="10" font-weight="bold">1. Title Bar (Nama Dokumen)</text>
+            <rect x="10" y="32" width="360" height="32" fill="#EDE9FE"/>
+            <text x="190" y="52" text-anchor="middle" fill="#5B21B6" font-size="10" font-weight="bold">2. Ribbon (Tab Home, Insert, Layout...)</text>
+            <rect x="45" y="68" width="290" height="10" fill="#E2E8F0"/>
+            <text x="190" y="76" text-anchor="middle" fill="#475569" font-size="8">3. Ruler (Penggaris Margin)</text>
+            <rect x="65" y="82" width="250" height="52" fill="#FFFFFF" stroke="#CBD5E1"/>
+            <text x="190" y="112" text-anchor="middle" fill="#1E293B" font-size="11" font-weight="bold">4. Document Area (Kertas Kerja)</text>
+            <rect x="10" y="138" width="360" height="17" rx="4" fill="#2563EB"/>
+            <text x="190" y="150" text-anchor="middle" fill="#FFF" font-size="9">5. Status Bar (Page 1 of 1 | Words: 120)</text>
+          </svg>`,
+        quiz: {
+          question: 'Bagian antarmuka Microsoft Word yang berfungsi menampilkan informasi jumlah halaman dan jumlah kata terletak pada...',
+          options: [
+            'Status Bar di bagian paling bawah jendela',
+            'Title Bar di bagian paling atas jendela',
+            'Quick Access Toolbar'
+          ],
+          correct: 0
+        }
+      },
+      {
+        title: '3. Fungsi Tab File, Home, Insert, Layout & Review',
+        badge: 'Navigasi Menu',
+        summary: 'Setiap tab pada Ribbon Microsoft Word mengelompokkan perintah-perintah sesuai tahapan penyusunan dokumen.',
+        points: [
+          'Tab File (Backstage View): Mengelola berkas secara menyeluruh seperti New, Open, Save, Save As, Print, dan Export.',
+          'Tab Home: Perkakas dasar yang paling sering dipakai (Clipboard, Font, Paragraph, Styles).',
+          'Tab Insert: Menyisipkan elemen visual dan struktural (Table, Pictures, Shapes, Header, Footer, Page Number).',
+          'Tab Layout: Mengatur tata letak fisik halaman (Margins, Orientation, Paper Size, Columns).',
+          'Tab Review: Memeriksa ejaan (Spelling & Grammar), menghitung kata, memberi komentar, dan melindungi dokumen.'
+        ],
+        example: 'Menggunakan tab Layout untuk mengubah ukuran kertas menjadi A4, lalu berpindah ke tab Insert untuk menambahkan tabel jadwal piket kelas.',
+        extraTitle: '⚡ Shortcut Alt Key Tips',
+        extraText: 'Tekan tombol Alt satu kali pada keyboard! Microsoft Word akan memunculkan huruf-huruf pintasan di atas setiap tab (misal: Alt + H untuk Home, Alt + N untuk Insert).',
+        svgIllustration: `
+          <svg viewBox="0 0 380 140" class="w-full max-w-md mx-auto">
+            <g transform="translate(10,20)">
+              <rect x="0" y="0" width="66" height="95" rx="10" fill="#1E40AF"/>
+              <text x="33" y="35" text-anchor="middle" fill="#FFF" font-size="12" font-weight="bold">FILE</text>
+              <text x="33" y="58" text-anchor="middle" fill="#BFDBFE" font-size="9">Save & Print</text>
+            </g>
+            <g transform="translate(83,20)">
+              <rect x="0" y="0" width="66" height="95" rx="10" fill="#2563EB"/>
+              <text x="33" y="35" text-anchor="middle" fill="#FFF" font-size="12" font-weight="bold">HOME</text>
+              <text x="33" y="58" text-anchor="middle" fill="#DBEAFE" font-size="9">Font & Paragraf</text>
+            </g>
+            <g transform="translate(156,20)">
+              <rect x="0" y="0" width="66" height="95" rx="10" fill="#4F46E5"/>
+              <text x="33" y="35" text-anchor="middle" fill="#FFF" font-size="12" font-weight="bold">INSERT</text>
+              <text x="33" y="58" text-anchor="middle" fill="#E0E7FF" font-size="9">Tabel & Gambar</text>
+            </g>
+            <g transform="translate(229,20)">
+              <rect x="0" y="0" width="66" height="95" rx="10" fill="#7C3AED"/>
+              <text x="33" y="35" text-anchor="middle" fill="#FFF" font-size="12" font-weight="bold">LAYOUT</text>
+              <text x="33" y="58" text-anchor="middle" fill="#EDE9FE" font-size="9">Margin & Kertas</text>
+            </g>
+            <g transform="translate(302,20)">
+              <rect x="0" y="0" width="68" height="95" rx="10" fill="#5B21B6"/>
+              <text x="34" y="35" text-anchor="middle" fill="#FFF" font-size="12" font-weight="bold">REVIEW</text>
+              <text x="34" y="58" text-anchor="middle" fill="#F3E8FF" font-size="9">Cek & Proteksi</text>
+            </g>
+          </svg>`,
+        quiz: {
+          question: 'Tab mana yang harus dipilih apabila kita ingin mengubah ukuran kertas dari Letter menjadi A4?',
+          options: [
+            'Tab Review',
+            'Tab Layout',
+            'Tab Home'
+          ],
+          correct: 1
+        }
+      },
+      {
+        title: '4. Pengelolaan Dokumen (Save, Save As, Export PDF)',
+        badge: 'Manajemen Berkas',
+        summary: 'Pengelolaan dokumen yang baik mencegah kehilangan data akibat listrik padam dan memastikan format tampilan tidak berubah saat dibuka di perangkat lain.',
+        points: [
+          'New (Ctrl + N) & Open (Ctrl + O): Membuat dokumen kosong baru atau membuka dokumen yang sudah tersimpan.',
+          'Save (Ctrl + S): Menyimpan pembaruan pada dokumen yang sedang dikerjakan.',
+          'Save As (F12): Menyimpan salinan dokumen dengan nama file baru, lokasi folder berbeda, atau tipe format lain.',
+          'Export ke PDF: Mengunci tata letak huruf dan gambar agar tidak berantakan saat dikirimkan ke guru atau dicetak di tempat lain.'
+        ],
+        example: 'Menyimpan file kerja dalam format .docx untuk diedit kembali, lalu melakukan Export menjadi .pdf sebelum diunggah ke Google Classroom.',
+        extraTitle: '🛡️ Kebiasaan Emas: Aturan 5 Menit',
+        extraText: 'Biasakan menekan Ctrl + S setiap selesai mengetik 1 paragraf atau setiap 5 menit sekali, serta beri nama file yang deskriptif seperti "Tugas1_Informatika_Raka_XA.docx".',
+        svgIllustration: `
+          <svg viewBox="0 0 360 135" class="w-full max-w-md mx-auto">
+            <rect x="25" y="25" width="90" height="85" rx="12" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+            <text x="70" y="62" text-anchor="middle" font-size="22">💾</text>
+            <text x="70" y="85" text-anchor="middle" font-size="11" font-weight="bold" fill="#1E40AF">.DOCX</text>
+            <text x="70" y="99" text-anchor="middle" font-size="9" fill="#475569">File Editable</text>
+
+            <path d="M125 68 L225 68" stroke="#2563EB" stroke-width="2.5"/>
+            <text x="175" y="58" text-anchor="middle" font-size="10" font-weight="bold" fill="#7C3AED">Export / Save As</text>
+            <polygon points="225,63 235,68 225,73" fill="#2563EB"/>
+
+            <rect x="245" y="25" width="90" height="85" rx="12" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+            <text x="290" y="62" text-anchor="middle" font-size="22">📕</text>
+            <text x="290" y="85" text-anchor="middle" font-size="11" font-weight="bold" fill="#991B1B">.PDF</text>
+            <text x="290" y="99" text-anchor="middle" font-size="9" fill="#475569">Format Terkunci</text>
+          </svg>`,
+        quiz: {
+          question: 'Agar susunan huruf dan tabel makalah tidak berubah saat dibuka di komputer lain, sebaiknya dokumen diekspor ke format...',
+          options: [
+            '.TXT (Plain Text)',
+            '.PDF (Portable Document Format)',
+            '.MP3 (Audio)'
+          ],
+          correct: 1
+        }
+      },
+      {
+        title: '5. Pengaturan Format Teks (Font & Gaya Huruf)',
+        badge: 'Format Teks',
+        summary: 'Pengaturan format teks bertujuan memperjelas hierarki informasi, memberikan penekanan pada kata kunci penting, dan meningkatkan keterbacaan.',
+        points: [
+          'Font Family & Font Size: Memilih jenis huruf standar resmi (seperti Times New Roman 12 pt atau Calibri 11 pt).',
+          'Bold (Ctrl + B), Italic (Ctrl + I), Underline (Ctrl + U): Menebalkan judul/subjudul, memiringkan istilah asing, dan memberi garis bawah.',
+          'Font Color & Text Highlight: Memberi warna huruf atau stabilo penanda pada bagian penting.',
+          'Change Case (Shift + F3): Mengubah huruf kapital/kecil secara otomatis (UPPERCASE, lowercase, Capitalize Each Word).'
+        ],
+        example: 'Menulis judul bab dengan huruf tebal (Bold) ukuran 14 pt, serta memiringkan (Italic) istilah bahasa Inggris seperti "hardware" dan "software".',
+        extraTitle: '✨ Shortcut Clear All Formatting',
+        extraText: 'Sering menyalin teks dari internet dan formatnya berantakan? Blok teks tersebut lalu tekan Ctrl + Spasi untuk menghapus seluruh format bawaan seketika!',
+        svgIllustration: `
+          <svg viewBox="0 0 360 130" class="w-full max-w-md mx-auto">
+            <rect x="20" y="18" width="320" height="95" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+            <text x="180" y="50" text-anchor="middle" font-size="16" font-weight="900" fill="#1E40AF">JUDUL UTAMA (BOLD 14pt)</text>
+            <text x="180" y="76" text-anchor="middle" font-size="13" font-style="italic" fill="#7C3AED">Istilah asing ditulis miring (Italic)</text>
+            <text x="180" y="98" text-anchor="middle" font-size="12" text-decoration="underline" fill="#0F172A">Penekanan kata dengan Garis Bawah</text>
+          </svg>`,
+        quiz: {
+          question: 'Dalam penulisan karya ilmiah berbahasa Indonesia, istilah bahasa asing seperti "cloud computing" sebaiknya diformat menggunakan...',
+          options: [
+            'Italic (Cetak Miring)',
+            'Strikethrough (Coret Tengah)',
+            'Subscript (Huruf Kecil di Bawah)'
+          ],
+          correct: 0
+        }
+      },
+      {
+        title: '6. Pengaturan Paragraf (Alignment, Spacing & Lists)',
+        badge: 'Format Paragraf',
+        summary: 'Paragraf yang tertata rapi membuat pembaca nyaman mengikuti alur tulisan dari awal hingga akhir halaman.',
+        points: [
+          'Text Alignment: Align Left (Ctrl+L) rata kiri, Center (Ctrl+E) rata tengah untuk judul, Align Right (Ctrl+R) rata kanan, dan Justify (Ctrl+J) rata kiri-kanan untuk isi naskah.',
+          'Line and Paragraph Spacing: Mengatur jarak antarbaris (misal 1.15 atau 1.5 spasi) agar teks tidak terlalu rapat.',
+          'Indentation: Mengatur menjoroknya baris pertama paragraf (First Line Indent) menggunakan tombol Tab.',
+          'Bullets & Numbering: Membuat daftar poin tidak berurutan (simbol) maupun langkah berurutan (angka/huruf).'
+        ],
+        example: 'Menggunakan Justify dan spasi baris 1.5 pada bagian isi laporan, serta Numbering (1, 2, 3) untuk menuliskan langkah-langkah praktikum.',
+        extraTitle: '⌨️ Pintasan Spasi Baris Cepat',
+        extraText: 'Gunakan Ctrl + 1 untuk spasi tunggal (1.0), Ctrl + 2 untuk spasi ganda (2.0), dan Ctrl + 5 untuk spasi 1.5!',
+        svgIllustration: `
+          <svg viewBox="0 0 380 130" class="w-full max-w-md mx-auto">
+            <g transform="translate(15,20)">
+              <rect x="0" y="0" width="80" height="90" rx="8" fill="#EFF6FF" stroke="#2563EB"/>
+              <line x1="12" y1="22" x2="68" y2="22" stroke="#2563EB" stroke-width="3"/>
+              <line x1="12" y1="36" x2="50" y2="36" stroke="#2563EB" stroke-width="3"/>
+              <line x1="12" y1="50" x2="64" y2="50" stroke="#2563EB" stroke-width="3"/>
+              <text x="40" y="76" text-anchor="middle" font-size="10" font-weight="bold" fill="#1E40AF">Left</text>
+            </g>
+            <g transform="translate(105,20)">
+              <rect x="0" y="0" width="80" height="90" rx="8" fill="#F5F3FF" stroke="#7C3AED"/>
+              <line x1="15" y1="22" x2="65" y2="22" stroke="#7C3AED" stroke-width="3"/>
+              <line x1="22" y1="36" x2="58" y2="36" stroke="#7C3AED" stroke-width="3"/>
+              <line x1="15" y1="50" x2="65" y2="50" stroke="#7C3AED" stroke-width="3"/>
+              <text x="40" y="76" text-anchor="middle" font-size="10" font-weight="bold" fill="#5B21B6">Center</text>
+            </g>
+            <g transform="translate(195,20)">
+              <rect x="0" y="0" width="80" height="90" rx="8" fill="#EFF6FF" stroke="#2563EB"/>
+              <line x1="12" y1="22" x2="68" y2="22" stroke="#2563EB" stroke-width="3"/>
+              <line x1="30" y1="36" x2="68" y2="36" stroke="#2563EB" stroke-width="3"/>
+              <line x1="18" y1="50" x2="68" y2="50" stroke="#2563EB" stroke-width="3"/>
+              <text x="40" y="76" text-anchor="middle" font-size="10" font-weight="bold" fill="#1E40AF">Right</text>
+            </g>
+            <g transform="translate(285,20)">
+              <rect x="0" y="0" width="80" height="90" rx="8" fill="#F5F3FF" stroke="#7C3AED"/>
+              <line x1="12" y1="22" x2="68" y2="22" stroke="#7C3AED" stroke-width="3"/>
+              <line x1="12" y1="36" x2="68" y2="36" stroke="#7C3AED" stroke-width="3"/>
+              <line x1="12" y1="50" x2="68" y2="50" stroke="#7C3AED" stroke-width="3"/>
+              <text x="40" y="76" text-anchor="middle" font-size="10" font-weight="bold" fill="#5B21B6">Justify</text>
+            </g>
+          </svg>`,
+        quiz: {
+          question: 'Jenis perataan paragraf yang membuat tepi kiri dan tepi kanan paragraf terlihat lurus sejajar adalah...',
+          options: [
+            'Align Left',
+            'Center',
+            'Justify'
+          ],
+          correct: 2
+        }
+      },
+      {
+        title: '7. Menyisipkan Tabel dan Gambar',
+        badge: 'Objek Visual',
+        summary: 'Penyajian data terstruktur dalam bentuk tabel serta ilustrasi gambar membuat dokumen jauh lebih informatif dan mudah dipahami.',
+        points: [
+          'Insert > Table: Membuat matriks baris (row) dan kolom (column) untuk menyajikan data terstruktur.',
+          'Merge Cells & Split Cells: Menggabungkan beberapa sel menjadi satu (misal untuk judul header tabel) atau memecah sel.',
+          'Insert > Pictures: Memasukkan foto, grafik, atau ilustrasi dari perangkat komputer ke dalam dokumen.',
+          'Wrap Text (Layout Options): Mengatur posisi gambar terhadap teks (misal: Square, Tight, In Front of Text) agar gambar mudah digeser.'
+        ],
+        example: 'Membuat tabel rekapitulasi nilai praktikum kelas X dengan baris header berwarna biru dan menggabungkan sel judul tabel menggunakan Merge Cells.',
+        extraTitle: '🖼️ Mengapa Gambar Susah Digeser di Word?',
+        extraText: 'Secara bawaan, gambar disisipkan dengan mode "In Line with Text" sehingga berperilaku seperti huruf besar. Ubah Wrap Text menjadi "Square" atau "Tight" agar gambar bebas dipindahkan ke mana saja!',
+        svgIllustration: `
+          <svg viewBox="0 0 360 135" class="w-full max-w-md mx-auto">
+            <!-- Tabel -->
+            <rect x="20" y="20" width="165" height="95" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+            <rect x="20" y="20" width="165" height="25" fill="#2563EB"/>
+            <text x="102" y="37" text-anchor="middle" fill="#FFF" font-size="10" font-weight="bold">DATA KELOMPOK (TABLE)</text>
+            <line x1="20" y1="68" x2="185" y2="68" stroke="#CBD5E1"/>
+            <line x1="20" y1="92" x2="185" y2="92" stroke="#CBD5E1"/>
+            <line x1="75" y1="45" x2="75" y2="115" stroke="#CBD5E1"/>
+            <line x1="130" y1="45" x2="130" y2="115" stroke="#CBD5E1"/>
+            <!-- Gambar -->
+            <rect x="205" y="20" width="135" height="95" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2"/>
+            <circle cx="242" cy="50" r="10" fill="#F59E0B"/>
+            <polygon points="220,95 255,62 285,95" fill="#7C3AED"/>
+            <polygon points="262,95 290,70 322,95" fill="#4F46E5"/>
+            <text x="272" y="109" text-anchor="middle" font-size="9" font-weight="bold" fill="#5B21B6">Insert Picture</text>
+          </svg>`,
+        quiz: {
+          question: 'Fitur pada pengaturan tabel yang digunakan untuk menggabungkan dua sel atau lebih menjadi satu sel tunggal adalah...',
+          options: [
+            'Split Table',
+            'Merge Cells',
+            'AutoFit Contents'
+          ],
+          correct: 1
+        }
+      },
+      {
+        title: '8. Pengaturan Halaman dan Pencetakan Dokumen',
+        badge: 'Tata Letak & Cetak',
+        summary: 'Sebelum mencetak dokumen ke kertas fisik, pengaturan ukuran halaman, batas tepi, dan penomoran halaman wajib diperiksa dengan cermat.',
+        points: [
+          'Margins: Batas ruang kosong di tepi atas, bawah, kiri, dan kanan kertas (standar makalah umumnya 4-4-3-3 cm atau Normal).',
+          'Orientation & Size: Posisi kertas tegak (Portrait) atau mendatar (Landscape), serta ukuran kertas (A4, F4/Legal, Letter).',
+          'Header, Footer & Page Number: Catatan berulang di bagian atas/bawah setiap halaman beserta nomor halaman otomatis.',
+          'Print Preview (Ctrl + P): Memeriksa tampilan akhir seluruh halaman sebelum dicetak agar tidak ada halaman terpotong.'
+        ],
+        example: 'Mengatur orientasi Landscape saat membuat tabel jadwal pelajaran yang memiliki banyak kolom, lalu menambahkan nomor halaman di bagian bawah tengah (Bottom of Page).',
+        extraTitle: '🖨️ Tips Hemat Kertas & Tinta',
+        extraText: 'Selalu periksa Print Preview (Ctrl + P) sebelum menekan tombol Print untuk memastikan tidak ada 1-2 baris sisa yang meluber ke halaman terakhir yang kosong.',
+        svgIllustration: `
+          <svg viewBox="0 0 360 140" class="w-full max-w-md mx-auto">
+            <rect x="115" y="10" width="130" height="120" rx="6" fill="#FFFFFF" stroke="#1E40AF" stroke-width="2"/>
+            <rect x="130" y="25" width="100" height="90" fill="none" stroke="#7C3AED" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="180" y="20" text-anchor="middle" font-size="8" fill="#2563EB" font-weight="bold">Header & Top Margin</text>
+            <text x="180" y="72" text-anchor="middle" font-size="10" fill="#334155" font-weight="bold">Area Cetak A4</text>
+            <text x="180" y="124" text-anchor="middle" font-size="8" fill="#7C3AED" font-weight="bold">Footer & Page #1</text>
+          </svg>`,
+        quiz: {
+          question: 'Posisi orientasi kertas mendatar (melebar ke samping) pada pengaturan Page Setup disebut...',
+          options: [
+            'Portrait',
+            'Landscape',
+            'Mirror Margins'
+          ],
+          correct: 1
+        }
+      },
+      {
+        title: '9. Etika dan Keamanan Dokumen Digital',
+        badge: 'Literasi & Etika Digital',
+        summary: 'Pengguna perkakas pengolah kata yang cerdas tidak hanya mahir secara teknis, tetapi juga menjunjung tinggi kejujuran akademik dan keamanan informasi.',
+        points: [
+          'Anti-Plagiarisme & Sitasi: Tidak menyalin karya orang lain (copy-paste) tanpa izin atau tanpa mencantumkan sumber referensi yang jelas.',
+          'Keamanan Dokumen (Encrypt with Password): Melindungi dokumen rahasia melalui File > Info > Protect Document agar tidak dibuka sembarang orang.',
+          'Jejak Digital & Metadata: Menyadari bahwa setiap file menyimpan informasi penulis dan waktu pembuatan (Document Properties).',
+          'Etika Komunikasi Tertulis: Menggunakan bahasa yang sopan, baku, dan bebas dari ujaran kebencian dalam dokumen resmi.'
+        ],
+        example: 'Mencantumkan Daftar Pustaka di akhir makalah Informatika dan mengunci file rekap nilai dengan kata sandi sebelum dibagikan.',
+        extraTitle: '🔐 Cara Mengunci File Word dengan Password',
+        extraText: 'Buka tab File → pilih Info → klik Protect Document → pilih Encrypt with Password. Pastikan kamu mencatat kata sandinya dengan aman karena file tidak bisa dibuka jika lupa password!',
+        svgIllustration: `
+          <svg viewBox="0 0 360 135" class="w-full max-w-md mx-auto">
+            <rect x="30" y="22" width="135" height="90" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+            <text x="97" y="56" text-anchor="middle" font-size="24">⚖️</text>
+            <text x="97" y="80" text-anchor="middle" font-size="11" font-weight="bold" fill="#1E40AF">Etika & Sitasi</text>
+            <text x="97" y="96" text-anchor="middle" font-size="9" fill="#475569">Bebas Plagiarisme</text>
+
+            <rect x="195" y="22" width="135" height="90" rx="14" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2"/>
+            <text x="262" y="56" text-anchor="middle" font-size="24">🔒</text>
+            <text x="262" y="80" text-anchor="middle" font-size="11" font-weight="bold" fill="#5B21B6">Keamanan File</text>
+            <text x="262" y="96" text-anchor="middle" font-size="9" fill="#475569">Password & Privasi</text>
+          </svg>`,
+        quiz: {
+          question: 'Tindakan menyalin tulisan atau karya orang lain dari internet ke dalam makalah kita tanpa mencantumkan sumber aslinya merupakan pelanggaran etika digital yang disebut...',
+          options: [
+            'Enkripsi Data',
+            'Plagiarisme',
+            'Sinkronisasi Cloud'
+          ],
+          correct: 1
+        }
+      }
+    ];
+
+    function renderMateriView() {
+      const navList = document.getElementById('materi-nav-list');
+      const contentArea = document.getElementById('materi-content-area');
+      const idx = appState.currentMateriIndex;
+      const item = MATERI_DATA[idx];
+      const isDone = appState.completedMateri.includes(idx);
+
+      document.getElementById('sidebar-materi-progress').textContent = `${appState.completedMateri.length}/9 Selesai`;
+
+      // Render Sidebar
+      navList.innerHTML = MATERI_DATA.map((m, i) => {
+        const active = i === idx;
+        const done = appState.completedMateri.includes(i);
+        return `
+          <button onclick="selectMateri(${i})" class="w-full text-left p-3 rounded-xl border text-xs sm:text-sm font-semibold flex items-center justify-between gap-2 transition ${
+            active
+              ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white border-transparent shadow-sm'
+              : done
+              ? 'bg-emerald-50/70 border-emerald-200 text-slate-800 hover:bg-emerald-50'
+              : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-blue-50/60'
+          }">
+            <span class="truncate">${m.title}</span>
+            <span class="shrink-0 text-xs">${done ? '✅' : active ? '📖' : '○'}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Render Konten Submateri
+      contentArea.innerHTML = `
+        <div class="animate-page">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-700 text-xs font-bold">${item.badge}</span>
+            <span class="text-xs font-bold ${isDone ? 'text-emerald-600' : 'text-slate-400'}">
+              ${isDone ? '✅ Submateri Telah Dikuasai' : '⏳ Belum Selesai'}
+            </span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800 mb-3">${item.title}</h2>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-5">${item.summary}</p>
+
+          <!-- Ilustrasi SVG -->
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 mb-5">
+            ${item.svgIllustration}
+          </div>
+
+          <!-- Poin Penjelasan -->
+          <div class="space-y-2.5 mb-5">
+            <h3 class="text-sm font-extrabold text-slate-800 uppercase tracking-wide">Poin Penting:</h3>
+            ${item.points.map(pt => `
+              <div class="flex items-start gap-2.5 p-3 rounded-xl bg-blue-50/50 border border-blue-100 text-xs sm:text-sm text-slate-700">
+                <span class="text-blue-600 font-bold mt-0.5">✦</span>
+                <span>${pt}</span>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Contoh Penerapan -->
+          <div class="p-4 rounded-2xl bg-purple-50 border border-purple-200 mb-5">
+            <p class="text-xs font-extrabold text-purple-800 uppercase mb-1">📌 Contoh Penerapan Nyata:</p>
+            <p class="text-xs sm:text-sm text-slate-700">${item.example}</p>
+          </div>
+
+          <!-- Tombol Informasi Tambahan (Accordion) -->
+          <div class="mb-6">
+            <button onclick="toggleExtraInfo()" class="w-full p-3.5 rounded-2xl bg-amber-50 hover:bg-amber-100/80 border border-amber-200 text-left flex items-center justify-between transition">
+              <span class="text-xs sm:text-sm font-bold text-amber-900">${item.extraTitle} (Klik untuk Info Tambahan)</span>
+              <span id="extra-arrow" class="text-amber-800 font-bold">▼</span>
+            </button>
+            <div id="extra-info-box" class="hidden mt-2 p-4 rounded-2xl bg-amber-50/40 border border-amber-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
+              ${item.extraText}
+            </div>
+          </div>
+
+          <!-- Pertanyaan Pemahaman Mini -->
+          <div class="p-5 rounded-2xl bg-gradient-to-br from-slate-800 to-slate-900 text-white mb-6">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-blue-500 text-[11px] font-bold">Cek Pemahaman</span>
+              <span class="text-xs text-slate-300">Jawab benar untuk menandai submateri ini selesai</span>
+            </div>
+            <p class="text-sm font-bold mb-3">${item.quiz.question}</p>
+            <div class="space-y-2">
+              ${item.quiz.options.map((opt, optIdx) => `
+                <button onclick="answerMateriQuiz(${idx}, ${optIdx})" class="w-full text-left p-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs sm:text-sm transition flex items-center gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-white/15 flex items-center justify-center font-bold text-xs shrink-0">${String.fromCharCode(65 + optIdx)}</span>
+                  <span>${opt}</span>
+                </button>
+              `).join('')}
+            </div>
+            <div id="materi-quiz-feedback" class="hidden mt-3 p-3 rounded-xl text-xs font-bold"></div>
+          </div>
+
+          <!-- Navigasi Sebelumnya / Berikutnya -->
+          <div class="flex flex-wrap justify-between items-center gap-3 pt-4 border-t border-slate-100">
+            <button onclick="selectMateri(${Math.max(0, idx - 1)})" ${idx === 0 ? 'disabled' : ''} class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs sm:text-sm font-semibold disabled:opacity-40 hover:bg-slate-50">
+              ← Submateri Sebelumnya
+            </button>
+            ${
+              idx < MATERI_DATA.length - 1
+                ? `<button onclick="selectMateri(${idx + 1})" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-xs">Submateri Berikutnya →</button>`
+                : `<button onclick="navigateTo('eksplorasi')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 text-white text-xs sm:text-sm font-bold shadow-md">Lanjut ke Eksplorasi Fitur →</button>`
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    function selectMateri(index) {
+      playSfx('click');
+      appState.currentMateriIndex = index;
+      saveState();
+      renderMateriView();
+    }
+
+    function toggleExtraInfo() {
+      playSfx('click');
+      const box = document.getElementById('extra-info-box');
+      const arrow = document.getElementById('extra-arrow');
+      box.classList.toggle('hidden');
+      arrow.textContent = box.classList.contains('hidden') ? '▼' : '▲';
+    }
+
+    function answerMateriQuiz(materiIdx, optIdx) {
+      const quiz = MATERI_DATA[materiIdx].quiz;
+      const fb = document.getElementById('materi-quiz-feedback');
+      fb.classList.remove('hidden');
+
+      if (optIdx === quiz.correct) {
+        playSfx('success');
+        fb.className = 'mt-3 p-3 rounded-xl text-xs font-bold bg-emerald-500/20 border border-emerald-400 text-emerald-200';
+        fb.innerHTML = '🎉 Tepat sekali! Pemahamanmu sangat baik. Submateri ini ditandai selesai.';
+        if (!appState.completedMateri.includes(materiIdx)) {
+          appState.completedMateri.push(materiIdx);
+          saveState();
+          // Perbarui indikator sidebar tanpa menutup feedback
+          document.getElementById('sidebar-materi-progress').textContent = `${appState.completedMateri.length}/9 Selesai`;
+        }
+      } else {
+        playSfx('error');
+        fb.className = 'mt-3 p-3 rounded-xl text-xs font-bold bg-rose-500/20 border border-rose-400 text-rose-200';
+        fb.innerHTML = '❌ Kurang tepat. Coba baca kembali poin penjelasan di atas dan pilih jawaban yang paling sesuai!';
+      }
+    }
+
+    /* ============================================================================
+       4. EKSPLORASI FITUR INTERAKTIF (12 HOTSPOT RIBBON)
+    ============================================================================ */
+    const FEATURES_DB = {
+      bold: {
+        tab: 'Tab Home • Grup Font',
+        shortcut: 'Ctrl + B',
+        title: 'Bold (Cetak Tebal)',
+        desc: 'Berfungsi untuk menebalkan huruf atau kata yang dipilih agar tampak lebih menonjol dibandingkan teks biasa di sekitarnya.',
+        example: 'Digunakan untuk menulis judul bab, subjudul, dan kata kunci utama pada laporan.',
+        preview: '<span class="text-xl font-black text-blue-700">Teks Tebal (Bold)</span>'
+      },
+      italic: {
+        tab: 'Tab Home • Grup Font',
+        shortcut: 'Ctrl + I',
+        title: 'Italic (Cetak Miring)',
+        desc: 'Berfungsi untuk memiringkan tampilan huruf pada teks yang dipilih sesuai kaidah tata bahasa.',
+        example: 'Digunakan untuk menuliskan istilah bahasa asing (seperti "software", "brainware") atau judul buku dalam daftar pustaka.',
+        preview: '<span class="text-xl font-serif italic font-bold text-purple-700">Teks Miring (Italic)</span>'
+      },
+      underline: {
+        tab: 'Tab Home • Grup Font',
+        shortcut: 'Ctrl + U',
+        title: 'Underline (Garis Bawah)',
+        desc: 'Memberikan garis di bawah baris teks yang dipilih untuk memberi penekanan khusus.',
+        example: 'Digunakan pada penulisan nama kepala sekolah/pejabat pada bagian tanda tangan surat resmi.',
+        preview: '<span class="text-xl underline font-bold text-slate-800">Garis Bawah</span>'
+      },
+      fontsize: {
+        tab: 'Tab Home • Grup Font',
+        shortcut: 'Ctrl + Shift + P',
+        title: 'Font Size (Ukuran Huruf)',
+        desc: 'Mengatur besar kecilnya ukuran huruf dalam satuan poin (pt). Standar isi dokumen resmi biasanya 11 pt atau 12 pt.',
+        example: 'Mengatur ukuran 16 pt untuk Judul Cover Makalah dan 12 pt untuk isi paragraf.',
+        preview: '<span class="text-xs text-slate-400">12pt</span> → <span class="text-2xl font-extrabold text-blue-600">24pt</span>'
+      },
+      fontcolor: {
+        tab: 'Tab Home • Grup Font',
+        shortcut: 'Alt + H, FC',
+        title: 'Font Color (Warna Huruf)',
+        desc: 'Mengubah warna teks yang diseleksi agar tampilan dokumen lebih menarik atau membedakan kategori informasi.',
+        example: 'Memberi warna merah pada catatan revisi atau warna biru tua pada judul poster informasi.',
+        preview: '<span class="text-lg font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-purple-600 to-rose-600">Warna Teks Indah</span>'
+      },
+      alignment: {
+        tab: 'Tab Home • Grup Paragraph',
+        shortcut: 'Ctrl + L / E / R / J',
+        title: 'Text Alignment (Perataan Paragraf)',
+        desc: 'Mengatur posisi perataan baris teks terhadap batas margin kiri dan kanan halaman (Align Left, Center, Align Right, Justify).',
+        example: 'Menggunakan Center untuk judul makalah dan Justify agar tepi kiri-kanan paragraf isi rata rapi.',
+        preview: '<div class="text-xs font-mono bg-slate-100 p-2 rounded text-justify leading-tight">Paragraf Justify rata kiri dan kanan secara presisi.</div>'
+      },
+      bullets: {
+        tab: 'Tab Home • Grup Paragraph',
+        shortcut: 'Ctrl + Shift + L',
+        title: 'Bullets & Numbering',
+        desc: 'Membuat daftar rincian berpoin menggunakan simbol (Bullets) untuk daftar acak, atau angka/huruf (Numbering) untuk urutan langkah.',
+        example: 'Menggunakan Numbering (1, 2, 3) untuk menuliskan prosedur langkah menyalakan komputer.',
+        preview: '<div class="text-left text-xs font-semibold text-slate-700 pl-4">1. Langkah Pertama<br>2. Langkah Kedua</div>'
+      },
+      table: {
+        tab: 'Tab Insert • Grup Tables',
+        shortcut: 'Alt + N, T',
+        title: 'Insert Table (Sisipkan Tabel)',
+        desc: 'Menyisipkan susunan baris dan kolom untuk menyajikan data perbandingan, jadwal, atau rekapitulasi angka secara terstruktur.',
+        example: 'Membuat tabel daftar hadir siswa atau tabel jadwal piket kelas X.',
+        preview: '<div class="grid grid-cols-3 border border-blue-500 text-[10px] font-bold"><div class="bg-blue-600 text-white p-1">No</div><div class="bg-blue-600 text-white p-1">Nama</div><div class="bg-blue-600 text-white p-1">Nilai</div><div class="p-1 border-t">1</div><div class="p-1 border-t">Raka</div><div class="p-1 border-t">95</div></div>'
+      },
+      picture: {
+        tab: 'Tab Insert • Grup Illustrations',
+        shortcut: 'Alt + N, P',
+        title: 'Insert Picture (Sisipkan Gambar)',
+        desc: 'Menambahkan file foto, tangkapan layar (screenshot), atau ilustrasi grafis ke dalam lembar dokumen.',
+        example: 'Menyisipkan logo sekolah di bagian atas kop surat atau foto dokumentasi kegiatan praktikum.',
+        preview: '<span class="text-3xl">🖼️</span><p class="text-[11px] font-bold text-indigo-700">Foto & Ilustrasi</p>'
+      },
+      pagenumber: {
+        tab: 'Tab Insert • Grup Header & Footer',
+        shortcut: 'Alt + N, NU',
+        title: 'Page Number (Nomor Halaman)',
+        desc: 'Memberikan penomoran halaman secara otomatis dan berurutan di bagian atas (Top) atau bawah (Bottom) kertas.',
+        example: 'Menambahkan nomor halaman di bagian bawah tengah pada laporan karya tulis ilmiah.',
+        preview: '<div class="border border-slate-300 rounded p-2 text-xs text-slate-500">Halaman 1 dari 10</div>'
+      },
+      headerfooter: {
+        tab: 'Tab Insert • Grup Header & Footer',
+        shortcut: 'Alt + N, H / O',
+        title: 'Header & Footer',
+        desc: 'Area khusus di margin atas (Header) dan margin bawah (Footer) yang isinya akan muncul berulang secara otomatis di setiap halaman.',
+        example: 'Menuliskan judul buku pada Header dan nama penulis serta tahun terbit pada Footer.',
+        preview: '<div class="text-[11px] border-y-2 border-purple-500 py-1 font-bold text-purple-700">Header: Modul Informatika X</div>'
+      },
+      margins: {
+        tab: 'Tab Layout • Grup Page Setup',
+        shortcut: 'Alt + P, M',
+        title: 'Margins (Batas Tepi Halaman)',
+        desc: 'Mengatur jarak ruang putih antara tepi kertas dengan batas awal pengetikan teks (Top, Bottom, Left, Right).',
+        example: 'Mengatur margin kiri 4 cm untuk ruang penjilidan makalah, serta atas, kanan, dan bawah masing-masing 3 cm.',
+        preview: '<div class="w-24 h-16 mx-auto border-2 border-slate-400 p-2"><div class="w-full h-full border border-dashed border-blue-600 bg-blue-50"></div></div>'
+      }
+    };
+
+    function inspectFeature(key) {
+      playSfx('click');
+      const data = FEATURES_DB[key];
+      if (!data) return;
+
+      document.getElementById('insp-tab').textContent = data.tab;
+      document.getElementById('insp-shortcut').textContent = `Shortcut: ${data.shortcut}`;
+      document.getElementById('insp-title').textContent = data.title;
+      document.getElementById('insp-desc').textContent = data.desc;
+      document.getElementById('insp-example').textContent = data.example;
+      document.getElementById('insp-example-box').classList.remove('hidden');
+      document.getElementById('insp-visual-preview').innerHTML = data.preview;
+
+      // Highlight tombol aktif
+      document.querySelectorAll('.hotspot-btn').forEach(btn => {
+        btn.classList.remove('ring-2', 'ring-purple-600', 'bg-purple-50');
+      });
+      const activeBtn = document.getElementById(`hotspot-${key}`);
+      if (activeBtn) {
+        activeBtn.classList.add('ring-2', 'ring-purple-600', 'bg-purple-50');
+      }
+
+      if (!appState.exploredFeatures.includes(key)) {
+        appState.exploredFeatures.push(key);
+        saveState();
+        updateEksplorasiUI();
+      }
+    }
+
+    function updateEksplorasiUI() {
+      const count = appState.exploredFeatures.length;
+      const counterEl = document.getElementById('eksplorasi-counter');
+      if (counterEl) counterEl.textContent = `${count} / 12 Fitur`;
+      appState.exploredFeatures.forEach(k => {
+        const btn = document.getElementById(`hotspot-${k}`);
+        if (btn && !btn.querySelector('.done-dot')) {
+          const dot = document.createElement('span');
+          dot.className = 'done-dot text-[10px] text-emerald-600 font-bold';
+          dot.textContent = '✓';
+          btn.appendChild(dot);
+        }
+      });
+    }
+
+    /* ============================================================================
+       5. SIMULASI INTERAKTIF (LIVE MINI WORD PROCESSOR)
+    ============================================================================ */
+    function execSimCmd(command) {
+      playSfx('click');
+      const editor = document.getElementById('sim-editor');
+      editor.focus();
+      document.execCommand(command, false, null);
+
+      if (['bold', 'italic', 'underline'].includes(command)) {
+        completeSimMission('format');
+      }
+      if (['justifyLeft', 'justifyCenter', 'justifyRight', 'justifyFull'].includes(command)) {
+        completeSimMission('align');
+      }
+      updateSimWordCount();
+    }
+
+    function applySimFontSize(sizeVal) {
+      playSfx('click');
+      const editor = document.getElementById('sim-editor');
+      editor.focus();
+      document.execCommand('fontSize', false, sizeVal);
+      completeSimMission('size');
+    }
+
+    function insertSimTitle() {
+      playSfx('success');
+      const editor = document.getElementById('sim-editor');
+      const studentName = appState.studentName || 'Peserta Didik Kelas X';
+      const titleHTML = `
+        <div style="text-align: center; margin-bottom: 16px; border-bottom: 2px solid #2563EB; padding-bottom: 10px;">
+          <h1 style="font-size: 20px; font-weight: 800; color: #1E40AF; margin: 0;">LAPORAN PRAKTIKUM LITERASI DIGITAL</h1>
+          <p style="font-size: 13px; color: #64748B; margin: 4px 0 0 0;">Disusun oleh: <b>${escapeHtml(studentName)}</b> • Kelas ${escapeHtml(appState.studentClass)}</p>
+        </div>
+      `;
+      editor.innerHTML = titleHTML + editor.innerHTML;
+      completeSimMission('title');
+      updateSimWordCount();
+    }
+
+    function insertSimTable() {
+      playSfx('success');
+      const editor = document.getElementById('sim-editor');
+      const tableHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nama Perkakas Word</th>
+              <th>Fungsi Utama</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>Bold (Ctrl + B)</td>
+              <td>Menebalkan teks judul atau kata penting</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Insert Table</td>
+              <td>Menyajikan data terstruktur dalam baris dan kolom</td>
+            </tr>
+          </tbody>
+        </table>
+        <p><br></p>
+      `;
+      editor.innerHTML += tableHTML;
+      completeSimMission('table');
+      updateSimWordCount();
+    }
+
+    function trackSimTyping() {
+      completeSimMission('type');
+      updateSimWordCount();
+    }
+
+    function updateSimWordCount() {
+      const editor = document.getElementById('sim-editor');
+      const text = editor.innerText.trim();
+      const words = text ? text.split(/\s+/).length : 0;
+      document.getElementById('sim-word-count').textContent = `Jumlah Kata: ${words}`;
+    }
+
+    function completeSimMission(key) {
+      if (!appState.simMissions[key]) {
+        appState.simMissions[key] = true;
+        saveState();
+        renderSimMissionsUI();
+      }
+    }
+
+    function renderSimMissionsUI() {
+      const keys = ['type', 'title', 'format', 'size', 'align', 'table'];
+      let doneCount = 0;
+      keys.forEach(k => {
+        const el = document.getElementById(`mission-${k}`);
+        if (el && appState.simMissions[k]) {
+          doneCount++;
+          el.className = 'p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 font-semibold flex items-center gap-2.5';
+          el.querySelector('.mission-icon').textContent = '✅';
+        }
+      });
+      if (doneCount === keys.length) {
+        document.getElementById('sim-complete-banner').classList.remove('hidden');
+      }
+    }
+
+    function resetSimulasiDoc() {
+      playSfx('click');
+      document.getElementById('sim-editor').innerHTML = '<p>Kertas dokumen telah dibersihkan. Silakan mulai mengetik teks baru di sini...</p>';
+      updateSimWordCount();
+    }
+
+    function downloadSimulasiDoc() {
+      playSfx('success');
+      const content = document.getElementById('sim-editor').innerHTML;
+      const fullHtml = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Dokumen Hasil Simulasi</title><style>body{font-family:Calibri,Arial,sans-serif;padding:40px;max-width:800px;margin:auto;}table{border-collapse:collapse;width:100%;}td,th{border:1px solid #333;padding:8px;}</style></head><body>${content}</body></html>`;
+      const blob = new Blob([fullHtml], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Dokumen_Simulasi_${(appState.studentName || 'Siswa').replace(/\s+/g, '_')}.html`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showModal('💾 Dokumen Berhasil Diunduh', 'Hasil dokumen simulasi kamu berhasil disimpan ke perangkat dalam format HTML yang dapat dibuka kembali di browser maupun Microsoft Word.');
+    }
+
+    /* ============================================================================
+       6. GAME EDUKASI (3 PERMAINAN INTERAKTIF)
+    ============================================================================ */
+    let activeGameTab = 1;
+
+    // Data Game 1: Tebak Ikon
+    const GAME1_QUESTIONS = [
+      { icon: 'B', style: 'font-black text-3xl text-blue-700', q: 'Ikon huruf B tebal pada grup Font berfungsi untuk...', opts: ['Memiringkan teks', 'Menebalkan teks (Bold)', 'Menghapus teks'], ans: 1 },
+      { icon: 'I', style: 'font-serif italic font-bold text-3xl text-purple-700', q: 'Ikon huruf I miring digunakan saat kita ingin...', opts: ['Membuat huruf cetak miring (Italic)', 'Mengubah warna huruf', 'Menyisipkan gambar'], ans: 0 },
+      { icon: '▦', style: 'text-3xl text-indigo-700', q: 'Ikon kotak-kotak grid pada tab Insert berfungsi untuk...', opts: ['Mengatur margin', 'Menyisipkan tabel (Insert Table)', 'Mencetak dokumen'], ans: 1 },
+      { icon: '☰', style: 'text-3xl text-blue-700', q: 'Ikon garis rata kiri dan kanan sama panjang adalah...', opts: ['Align Left', 'Center', 'Justify'], ans: 2 },
+      { icon: '#1', style: 'font-extrabold text-2xl text-purple-700', q: 'Perkakas yang berfungsi memberi nomor urut halaman secara otomatis disebut...', opts: ['Page Number', 'Word Count', 'Font Size'], ans: 0 },
+      { icon: '📐', style: 'text-3xl text-indigo-700', q: 'Ikon pengatur batas tepi ruang kosong di sekeliling kertas adalah...', opts: ['Bullets', 'Margins', 'Italic'], ans: 1 }
+    ];
+    let g1Index = 0;
+    let g1TempScore = 0;
+
+    // Data Game 2: Pasangkan Fitur
+    const GAME2_PAIRS = [
+      { id: 'p1', feature: 'Ctrl + S (Save)', desc: 'Menyimpan perubahan pada dokumen' },
+      { id: 'p2', feature: 'Ctrl + E (Center)', desc: 'Meratakan teks tepat di tengah halaman' },
+      { id: 'p3', feature: 'Insert Picture', desc: 'Menambahkan foto ke dalam dokumen' },
+      { id: 'p4', feature: 'Header & Footer', desc: 'Teks berulang di bagian atas/bawah halaman' },
+      { id: 'p5', feature: 'Merge Cells', desc: 'Menggabungkan beberapa sel tabel menjadi satu' },
+      { id: 'p6', feature: 'Export PDF', desc: 'Mengunci tata letak file agar tidak berubah' }
+    ];
+    let g2SelectedFeature = null;
+    let g2MatchedIds = [];
+
+    // Data Game 3: Tantangan Digital (Perbaikan Dokumen)
+    const GAME3_STEPS = [
+      {
+        caseTitle: 'Kasus 1: Judul Makalah Terlihat Kecil & Rata Kiri',
+        docPreview: '<div class="text-left text-xs text-slate-600">laporan penelitian informatika kelas x</div>',
+        problem: 'Judul makalah di atas tampak seperti teks biasa, huruf kecil semua, dan berada di pojok kiri. Solusi format apa yang paling tepat diterapkan?',
+        opts: [
+          'Ubah ke UPPERCASE, beri Bold, ukuran 14-16 pt, dan perataan Center',
+          'Beri Italic, ukuran 8 pt, dan perataan Align Right',
+          'Sembunyikan teks menggunakan warna putih'
+        ],
+        ans: 0,
+        fixedPreview: '<div class="text-center text-base font-extrabold text-blue-800">LAPORAN PENELITIAN INFORMATIKA KELAS X</div>'
+      },
+      {
+        caseTitle: 'Kasus 2: Istilah Bahasa Asing di Dalam Paragraf',
+        docPreview: '<div class="text-justify text-sm text-slate-700">Perangkat keras komputer disebut hardware sedangkan perangkat lunak disebut software.</div>',
+        problem: 'Dalam kaidah penulisan bahasa Indonesia yang baik dan benar, bagaimana seharusnya kata "hardware" dan "software" diformat?',
+        opts: [
+          'Diberi garis bawah ganda (Double Underline)',
+          'Dicetak miring menggunakan fitur Italic (Ctrl + I)',
+          'Dihapus dari paragraf'
+        ],
+        ans: 1,
+        fixedPreview: '<div class="text-justify text-sm text-slate-700">Perangkat keras komputer disebut <i class="text-purple-700 font-semibold">hardware</i> sedangkan perangkat lunak disebut <i class="text-purple-700 font-semibold">software</i>.</div>'
+      },
+      {
+        caseTitle: 'Kasus 3: Tepi Kanan Paragraf Isi Tidak Rapi (Bergerigi)',
+        docPreview: '<div class="text-left text-xs text-slate-600 border-r-2 border-rose-400 pr-2">Pengolahan kata adalah keterampilan fundamental dalam literasi digital yang membantu siswa menyusun karya tulis ilmiah secara terstruktur dan sistematis.</div>',
+        problem: 'Agar tepi kiri dan tepi kanan paragraf laporan terlihat lurus sejajar rapi, perataan paragraf mana yang harus dipilih?',
+        opts: [
+          'Align Right (Ctrl + R)',
+          'Justify (Ctrl + J)',
+          'Center (Ctrl + E)'
+        ],
+        ans: 1,
+        fixedPreview: '<div class="text-justify text-xs text-slate-800 border-r-2 border-emerald-500 pr-2">Pengolahan kata adalah keterampilan fundamental dalam literasi digital yang membantu siswa menyusun karya tulis ilmiah secara terstruktur dan sistematis.</div>'
+      }
+    ];
+    let g3Index = 0;
+    let g3TempScore = 0;
+
+    function switchGameTab(num) {
+      playSfx('click');
+      activeGameTab = num;
+      [1, 2, 3].forEach(n => {
+        const tab = document.getElementById(`tab-game-${n}`);
+        if (n === num) {
+          tab.className = 'p-4 rounded-2xl border-2 border-blue-600 bg-blue-50 text-left transition shadow-xs';
+        } else {
+          tab.className = 'p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-purple-400 text-left transition';
+        }
+      });
+      renderActiveGame();
+    }
+
+    function updateGameScoreBadges() {
+      const { g1, g2, g3 } = appState.gameScores;
+      document.getElementById('score-game-1').textContent = `${g1}/60`;
+      document.getElementById('score-game-2').textContent = `${g2}/60`;
+      document.getElementById('score-game-3').textContent = `${g3}/60`;
+      document.getElementById('total-game-score').textContent = `${g1 + g2 + g3} Poin`;
+    }
+
+    function renderActiveGame() {
+      updateGameScoreBadges();
+      const stage = document.getElementById('game-stage');
+
+      if (activeGameTab === 1) {
+        if (g1Index >= GAME1_QUESTIONS.length) {
+          stage.innerHTML = `
+            <div class="text-center py-6 space-y-3">
+              <span class="text-5xl block">🏆</span>
+              <h3 class="text-xl font-extrabold text-slate-800">Game 1: Tebak Ikon Selesai!</h3>
+              <p class="text-sm text-slate-600">Skor yang kamu peroleh: <strong class="text-blue-700">${g1TempScore} / 60 Poin</strong></p>
+              <button onclick="restartGame1()" class="px-5 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-bold">Main Lagi ↻</button>
+            </div>
+          `;
+          return;
+        }
+        const q = GAME1_QUESTIONS[g1Index];
+        stage.innerHTML = `
+          <div class="max-w-xl mx-auto text-center">
+            <span class="text-xs font-bold text-blue-600 uppercase">Pertanyaan ${g1Index + 1} dari ${GAME1_QUESTIONS.length}</span>
+            <div class="w-20 h-20 mx-auto my-4 rounded-2xl bg-white border-2 border-blue-200 shadow-xs flex items-center justify-center">
+              <span class="${q.style}">${q.icon}</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-800 mb-4">${q.q}</h3>
+            <div class="space-y-2.5 text-left">
+              ${q.opts.map((opt, idx) => `
+                <button onclick="answerGame1(${idx})" class="w-full p-3.5 rounded-xl bg-white hover:bg-blue-50 border border-slate-200 hover:border-blue-400 text-sm font-semibold text-slate-700 transition">
+                  ${String.fromCharCode(65 + idx)}. ${opt}
+                </button>
+              `).join('')}
+            </div>
+            <div id="g1-feedback" class="hidden mt-4 p-3 rounded-xl text-xs font-bold"></div>
+          </div>
+        `;
+      } else if (activeGameTab === 2) {
+        if (g2MatchedIds.length === GAME2_PAIRS.length) {
+          stage.innerHTML = `
+            <div class="text-center py-6 space-y-3">
+              <span class="text-5xl block">🎯</span>
+              <h3 class="text-xl font-extrabold text-slate-800">Semua Fitur Berhasil Dipasangkan!</h3>
+              <p class="text-sm text-slate-600">Skor sempurna: <strong class="text-purple-700">60 / 60 Poin</strong></p>
+              <button onclick="restartGame2()" class="px-5 py-2.5 rounded-xl bg-purple-600 text-white text-xs font-bold">Acak & Main Lagi ↻</button>
+            </div>
+          `;
+          return;
+        }
+        const shuffledDescs = [...GAME2_PAIRS].sort((a, b) => a.desc.localeCompare(b.desc));
+        stage.innerHTML = `
+          <div>
+            <p class="text-xs sm:text-sm font-semibold text-slate-600 mb-4 text-center">
+              Klik <strong>Nama Fitur</strong> di kolom kiri, lalu klik <strong>Fungsi yang Tepat</strong> di kolom kanan! (${g2MatchedIds.length}/6 Terpasang)
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="space-y-2">
+                <p class="text-xs font-extrabold text-blue-700 uppercase">Kolom Fitur</p>
+                ${GAME2_PAIRS.map(p => {
+                  const matched = g2MatchedIds.includes(p.id);
+                  const selected = g2SelectedFeature === p.id;
+                  return `
+                    <button onclick="selectG2Feature('${p.id}')" ${matched ? 'disabled' : ''} class="w-full text-left p-3 rounded-xl border text-xs sm:text-sm font-bold transition ${
+                      matched
+                        ? 'bg-emerald-50 border-emerald-300 text-emerald-700 opacity-75'
+                        : selected
+                        ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
+                        : 'bg-white border-slate-200 hover:border-blue-400 text-slate-800'
+                    }">
+                      ${matched ? '✅ ' : '🔹 '}${p.feature}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+              <div class="space-y-2">
+                <p class="text-xs font-extrabold text-purple-700 uppercase">Kolom Fungsi</p>
+                ${shuffledDescs.map(p => {
+                  const matched = g2MatchedIds.includes(p.id);
+                  return `
+                    <button onclick="selectG2Desc('${p.id}')" ${matched ? 'disabled' : ''} class="w-full text-left p-3 rounded-xl border text-xs sm:text-sm font-medium transition ${
+                      matched
+                        ? 'bg-emerald-50 border-emerald-300 text-emerald-700 opacity-75'
+                        : 'bg-white border-slate-200 hover:border-purple-400 text-slate-700'
+                    }">
+                      ${matched ? '✅ ' : '🔸 '}${p.desc}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+            <div id="g2-feedback" class="hidden mt-4 p-3 rounded-xl text-xs font-bold text-center"></div>
+          </div>
+        `;
+      } else if (activeGameTab === 3) {
+        if (g3Index >= GAME3_STEPS.length) {
+          stage.innerHTML = `
+            <div class="text-center py-6 space-y-3">
+              <span class="text-5xl block">🛠️</span>
+              <h3 class="text-xl font-extrabold text-slate-800">Tantangan Perbaikan Dokumen Tuntas!</h3>
+              <p class="text-sm text-slate-600">Skor Tantangan Digital: <strong class="text-indigo-700">${g3TempScore} / 60 Poin</strong></p>
+              <button onclick="restartGame3()" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold">Ulangi Tantangan ↻</button>
+            </div>
+          `;
+          return;
+        }
+        const step = GAME3_STEPS[g3Index];
+        stage.innerHTML = `
+          <div class="max-w-2xl mx-auto">
+            <div class="flex justify-between items-center mb-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-indigo-100 text-indigo-700 text-xs font-bold">${step.caseTitle}</span>
+              <span class="text-xs font-bold text-slate-500">Kasus ${g3Index + 1}/${GAME3_STEPS.length}</span>
+            </div>
+            <div id="g3-doc-box" class="p-4 rounded-xl bg-white border-2 border-dashed border-rose-300 my-3">
+              <span class="text-[10px] font-bold uppercase text-rose-500 block mb-1">Pratinjau Dokumen Bermasalah:</span>
+              ${step.docPreview}
+            </div>
+            <p class="text-sm font-bold text-slate-800 mb-3">${step.problem}</p>
+            <div class="space-y-2">
+              ${step.opts.map((opt, idx) => `
+                <button onclick="answerGame3(${idx})" class="w-full text-left p-3.5 rounded-xl bg-white hover:bg-indigo-50 border border-slate-200 hover:border-indigo-400 text-xs sm:text-sm font-semibold text-slate-700 transition">
+                  ${String.fromCharCode(65 + idx)}. ${opt}
+                </button>
+              `).join('')}
+            </div>
+            <div id="g3-feedback" class="hidden mt-3 p-3 rounded-xl text-xs font-bold"></div>
+          </div>
+        `;
+      }
+    }
+
+    function answerGame1(optIdx) {
+      const q = GAME1_QUESTIONS[g1Index];
+      const fb = document.getElementById('g1-feedback');
+      fb.classList.remove('hidden');
+      if (optIdx === q.ans) {
+        playSfx('success');
+        g1TempScore += 10;
+        appState.gameScores.g1 = Math.max(appState.gameScores.g1, g1TempScore);
+        saveState();
+        fb.className = 'mt-4 p-3 rounded-xl text-xs font-bold bg-emerald-100 text-emerald-800';
+        fb.textContent = '✅ Benar! +10 Poin';
+      } else {
+        playSfx('error');
+        fb.className = 'mt-4 p-3 rounded-xl text-xs font-bold bg-rose-100 text-rose-800';
+        fb.textContent = `❌ Kurang tepat. Jawaban yang benar adalah: ${q.opts[q.ans]}`;
+      }
+      setTimeout(() => {
+        g1Index++;
+        renderActiveGame();
+      }, 950);
+    }
+
+    function restartGame1() {
+      g1Index = 0;
+      g1TempScore = 0;
+      renderActiveGame();
+    }
+
+    function selectG2Feature(id) {
+      playSfx('click');
+      g2SelectedFeature = id;
+      renderActiveGame();
+    }
+
+    function selectG2Desc(id) {
+      const fb = document.getElementById('g2-feedback');
+      if (!g2SelectedFeature) {
+        fb.classList.remove('hidden');
+        fb.className = 'mt-4 p-3 rounded-xl text-xs font-bold bg-amber-100 text-amber-800 text-center';
+        fb.textContent = '👆 Pilih terlebih dahulu Nama Fitur di kolom sebelah kiri!';
+        return;
+      }
+      if (g2SelectedFeature === id) {
+        playSfx('success');
+        g2MatchedIds.push(id);
+        g2SelectedFeature = null;
+        const newScore = g2MatchedIds.length * 10;
+        appState.gameScores.g2 = Math.max(appState.gameScores.g2, newScore);
+        saveState();
+        renderActiveGame();
+      } else {
+        playSfx('error');
+        g2SelectedFeature = null;
+        renderActiveGame();
+        const fbAfter = document.getElementById('g2-feedback');
+        fbAfter.classList.remove('hidden');
+        fbAfter.className = 'mt-4 p-3 rounded-xl text-xs font-bold bg-rose-100 text-rose-800 text-center';
+        fbAfter.textContent = '❌ Pasangan belum cocok! Coba perhatikan kembali fungsinya.';
+      }
+    }
+
+    function restartGame2() {
+      g2SelectedFeature = null;
+      g2MatchedIds = [];
+      renderActiveGame();
+    }
+
+    function answerGame3(optIdx) {
+      const step = GAME3_STEPS[g3Index];
+      const fb = document.getElementById('g3-feedback');
+      const docBox = document.getElementById('g3-doc-box');
+      fb.classList.remove('hidden');
+
+      if (optIdx === step.ans) {
+        playSfx('success');
+        g3TempScore += 20;
+        appState.gameScores.g3 = Math.max(appState.gameScores.g3, g3TempScore);
+        saveState();
+        docBox.className = 'p-4 rounded-xl bg-emerald-50/50 border-2 border-emerald-400 my-3';
+        docBox.innerHTML = `<span class="text-[10px] font-bold uppercase text-emerald-600 block mb-1">✅ Tampilan Dokumen Setelah Diperbaiki:</span>${step.fixedPreview}`;
+        fb.className = 'mt-3 p-3 rounded-xl text-xs font-bold bg-emerald-100 text-emerald-800';
+        fb.textContent = '🎉 Solusi tepat! Dokumen terlihat jauh lebih profesional (+20 Poin).';
+      } else {
+        playSfx('error');
+        fb.className = 'mt-3 p-3 rounded-xl text-xs font-bold bg-rose-100 text-rose-800';
+        fb.textContent = `❌ Kurang tepat. Solusi terbaik: ${step.opts[step.ans]}`;
+      }
+      setTimeout(() => {
+        g3Index++;
+        renderActiveGame();
+      }, 1300);
+    }
+
+    function restartGame3() {
+      g3Index = 0;
+      g3TempScore = 0;
+      renderActiveGame();
+    }
+
+    /* ============================================================================
+       7. EVALUASI AKHIR (10 SOAL PILIHAN GANDA + PEMBAHASAN)
+    ============================================================================ */
+    const EVAL_QUESTIONS = [
+      {
+        q: '1. Fungsi utama dari aplikasi pengolah kata seperti Microsoft Word dalam kegiatan pembelajaran adalah...',
+        opts: [
+          'Mengolah angka statistik dan rumus akuntansi kompleks',
+          'Membuat, menyunting, memformat, dan mencetak dokumen berbasis teks secara rapi',
+          'Mengedit video animasi beresolusi tinggi',
+          'Merancang jaringan komputer lokal (LAN)'
+        ],
+        ans: 1,
+        explanation: 'Aplikasi pengolah kata (Word Processor) dirancang khusus untuk pembuatan, penyuntingan, pemformatan, dan pencetakan dokumen berbasis teks.'
+      },
+      {
+        q: '2. Apabila kita ingin menebalkan judul bab pada laporan praktikum, kombinasi tombol pintas (shortcut) yang digunakan adalah...',
+        opts: ['Ctrl + I', 'Ctrl + U', 'Ctrl + B', 'Ctrl + E'],
+        ans: 2,
+        explanation: 'Ctrl + B mengaktifkan fitur Bold (cetak tebal), sedangkan Ctrl + I untuk Italic, Ctrl + U untuk Underline, dan Ctrl + E untuk Center.'
+      },
+      {
+        q: '3. Dalam penulisan makalah ilmiah berbahasa Indonesia, istilah asing seperti "artificial intelligence" harus diformat menggunakan...',
+        opts: ['Italic (Cetak Miring)', 'Bold (Cetak Tebal)', 'Strikethrough', 'Subscript'],
+        ans: 0,
+        explanation: 'Sesuai Pedoman Umum Ejaan Bahasa Indonesia (PUEBI/EYD), kata atau istilah bahasa asing ditulis menggunakan huruf miring (Italic).'
+      },
+      {
+        q: '4. Jenis perataan paragraf yang membuat batas tepi kiri dan tepi kanan paragraf menjadi lurus sejajar disebut...',
+        opts: ['Align Left', 'Center', 'Align Right', 'Justify'],
+        ans: 3,
+        explanation: 'Justify (Ctrl + J) meratakan teks di kedua sisi margin (kiri dan kanan) sehingga paragraf naskah tampak rapi.'
+      },
+      {
+        q: '5. Untuk membuat daftar langkah-langkah praktikum yang memiliki urutan sistematis (1, 2, 3, ...), perkakas yang paling tepat digunakan adalah...',
+        opts: ['Bullets', 'Numbering', 'Margins', 'Header'],
+        ans: 1,
+        explanation: 'Numbering digunakan untuk membuat daftar rincian yang memerlukan urutan angka atau abjad secara berurutan.'
+      },
+      {
+        q: '6. Tab menu pada Ribbon Microsoft Word yang menyediakan perintah untuk menyisipkan tabel, gambar, dan nomor halaman adalah...',
+        opts: ['Tab Home', 'Tab Layout', 'Tab Insert', 'Tab Review'],
+        ans: 2,
+        explanation: 'Tab Insert berisi seluruh perkakas penyisipan objek ke dalam dokumen seperti Table, Pictures, Shapes, Header, Footer, dan Page Number.'
+      },
+      {
+        q: '7. Fitur pada tabel Microsoft Word yang digunakan untuk menggabungkan beberapa sel kolom pada baris judul tabel menjadi satu sel utuh adalah...',
+        opts: ['Split Cells', 'Merge Cells', 'Delete Rows', 'Text Direction'],
+        ans: 1,
+        explanation: 'Merge Cells menggabungkan dua atau lebih sel yang dipilih menjadi satu sel tunggal.'
+      },
+      {
+        q: '8. Jika kita ingin mencetak tabel jadwal pelajaran yang memiliki banyak kolom melebar ke samping, pengaturan orientasi kertas yang sebaiknya dipilih adalah...',
+        opts: ['Portrait', 'Landscape', 'Narrow', 'Columns'],
+        ans: 1,
+        explanation: 'Landscape mengatur posisi kertas mendatar (horizontal) sehingga ruang lebar halaman lebih luas untuk tabel berkolom banyak.'
+      },
+      {
+        q: '9. Perbedaan utama antara perintah Save dan Save As saat mengelola dokumen adalah...',
+        opts: [
+          'Save menghapus file lama, sedangkan Save As mencetak file',
+          'Save menyimpan perubahan pada file yang sama, sedangkan Save As menyimpan salinan dengan nama atau format baru',
+          'Save hanya untuk format PDF, sedangkan Save As untuk format DOCX',
+          'Tidak ada perbedaan fungsi di antara keduanya'
+        ],
+        ans: 1,
+        explanation: 'Save memperbarui isi file yang sedang dibuka, sedangkan Save As memungkinkan kita mengganti nama file, folder penyimpanan, atau tipe file (misal ke PDF).'
+      },
+      {
+        q: '10. Manakah tindakan berikut yang mencerminkan penerapan etika dan keamanan digital yang baik saat menyusun dokumen?',
+        opts: [
+          'Menyalin seluruh artikel dari internet tanpa mencantumkan sumber penulisnya',
+          'Membagikan dokumen rahasia sekolah ke grup publik tanpa izin',
+          'Mencantumkan sumber kutipan pada daftar pustaka dan melindungi dokumen penting dengan kata sandi',
+          'Mengubah nama penulis karya orang lain menjadi nama sendiri'
+        ],
+        ans: 2,
+        explanation: 'Menghargai hak cipta melalui sitasi/daftar pustaka (menghindari plagiarisme) serta mengamankan data dengan kata sandi merupakan prinsip utama etika dan keamanan digital.'
+      }
+    ];
+
+    function renderEvaluasiView() {
+      const container = document.getElementById('evaluasi-container');
+      const answeredCount = Object.keys(appState.evalAnswers).length;
+      document.getElementById('eval-answered-count').textContent = `${answeredCount} / 10 Soal`;
+
+      if (appState.evalSubmitted) {
+        // Tampilkan Hasil Akhir, Predikat, dan Pembahasan Lengkap
+        const score = appState.evalScore;
+        let predikat = 'Perlu Bimbingan';
+        let predColor = 'bg-amber-100 text-amber-800 border-amber-300';
+        if (score >= 90) {
+          predikat = 'Sangat Baik (Istimewa)';
+          predColor = 'bg-emerald-100 text-emerald-800 border-emerald-300';
+        } else if (score >= 75) {
+          predikat = 'Baik (Kompeten)';
+          predColor = 'bg-blue-100 text-blue-800 border-blue-300';
+        } else if (score >= 60) {
+          predikat = 'Cukup';
+          predColor = 'bg-purple-100 text-purple-800 border-purple-300';
+        }
+
+        container.innerHTML = `
+          <div class="animate-page">
+            <!-- Kartu Skor Akhir -->
+            <div class="p-6 rounded-3xl bg-gradient-to-r from-blue-700 via-indigo-700 to-purple-700 text-white text-center mb-8 shadow-lg">
+              <span class="text-xs font-bold uppercase tracking-wider text-blue-200">Hasil Evaluasi Pembelajaran</span>
+              <h3 class="text-4xl sm:text-5xl font-black my-2">${score} <span class="text-lg font-normal text-blue-200">/ 100</span></h3>
+              <div class="inline-block px-4 py-1.5 rounded-full border text-xs sm:text-sm font-extrabold ${predColor} mt-1">
+                Predikat: ${predikat}
+              </div>
+              <p class="text-xs text-blue-100 mt-3">Simak pembahasan setiap nomor di bawah ini untuk memperdalam pemahamanmu.</p>
+              <div class="flex flex-wrap justify-center gap-3 mt-5">
+                <button onclick="resetEvaluasi()" class="px-5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white text-xs font-bold transition">
+                  ↻ Ulangi Evaluasi
+                </button>
+                <button onclick="navigateTo('refleksi')" class="px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold shadow-md transition">
+                  Lanjut ke Refleksi Belajar →
+                </button>
+              </div>
+            </div>
+
+            <!-- Review & Pembahasan 10 Soal -->
+            <div class="space-y-4">
+              <h4 class="text-base font-extrabold text-slate-800">📋 Pembahasan Jawaban:</h4>
+              ${EVAL_QUESTIONS.map((item, qIdx) => {
+                const userAns = appState.evalAnswers[qIdx];
+                const isCorrect = userAns === item.ans;
+                return `
+                  <div class="p-5 rounded-2xl border ${isCorrect ? 'bg-emerald-50/40 border-emerald-200' : 'bg-rose-50/40 border-rose-200'}">
+                    <div class="flex items-start justify-between gap-2 mb-2">
+                      <p class="text-sm font-bold text-slate-800">${item.q}</p>
+                      <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold shrink-0 ${isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                        ${isCorrect ? '✅ Benar (+10)' : '❌ Salah (0)'}
+                      </span>
+                    </div>
+                    <p class="text-xs text-slate-600 mb-1">
+                      Jawaban Kamu: <strong class="${isCorrect ? 'text-emerald-700' : 'text-rose-700'}">${userAns !== undefined ? String.fromCharCode(65 + userAns) + '. ' + item.opts[userAns] : 'Tidak dijawab'}</strong>
+                    </p>
+                    ${!isCorrect ? `<p class="text-xs text-emerald-800 font-semibold mb-2">Kunci Jawaban Benar: ${String.fromCharCode(65 + item.ans)}. ${item.opts[item.ans]}</p>` : ''}
+                    <div class="mt-2 p-3 rounded-xl bg-white border border-slate-200 text-xs text-slate-600">
+                      <strong class="text-blue-700">Pembahasan:</strong> ${item.explanation}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // Render Daftar 10 Soal Pilihan Ganda
+      container.innerHTML = `
+        <div class="space-y-6">
+          ${EVAL_QUESTIONS.map((item, qIdx) => `
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+              <p class="text-sm sm:text-base font-bold text-slate-800 mb-3">${item.q}</p>
+              <div class="grid grid-cols-1 gap-2">
+                ${item.opts.map((opt, optIdx) => {
+                  const selected = appState.evalAnswers[qIdx] === optIdx;
+                  return `
+                    <button onclick="selectEvalAnswer(${qIdx}, ${optIdx})" class="text-left p-3.5 rounded-xl border text-xs sm:text-sm font-medium flex items-center gap-3 transition ${
+                      selected
+                        ? 'bg-blue-600 text-white border-blue-600 shadow-xs font-semibold'
+                        : 'bg-white hover:bg-blue-50/70 border-slate-200 text-slate-700'
+                    }">
+                      <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
+                        selected ? 'bg-white text-blue-700' : 'bg-slate-100 text-slate-600'
+                      }">${String.fromCharCode(65 + optIdx)}</span>
+                      <span>${opt}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `).join('')}
+
+          <div class="flex flex-wrap justify-between items-center gap-3 pt-4 border-t border-slate-100">
+            <button onclick="navigateTo('game')" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50">← Kembali ke Game</button>
+            <button onclick="submitEvaluasi()" class="px-8 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-extrabold text-sm shadow-lg transition">
+              ✅ Selesai & Lihat Nilai Akhir
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectEvalAnswer(qIdx, optIdx) {
+      playSfx('click');
+      appState.evalAnswers[qIdx] = optIdx;
+      saveState();
+      renderEvaluasiView();
+    }
+
+    function submitEvaluasi() {
+      const answeredCount = Object.keys(appState.evalAnswers).length;
+      if (answeredCount < EVAL_QUESTIONS.length) {
+        playSfx('error');
+        showModal('⚠️ Soal Belum Lengkap', `Kamu baru menjawab ${answeredCount} dari 10 soal. Silakan lengkapi seluruh jawaban terlebih dahulu sebelum melihat nilai akhir.`);
+        return;
+      }
+
+      let score = 0;
+      EVAL_QUESTIONS.forEach((item, idx) => {
+        if (appState.evalAnswers[idx] === item.ans) {
+          score += 10;
+        }
+      });
+
+      playSfx('success');
+      appState.evalScore = score;
+      appState.evalSubmitted = true;
+      saveState();
+      renderEvaluasiView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetEvaluasi() {
+      playSfx('click');
+      appState.evalSubmitted = false;
+      appState.evalAnswers = {};
+      appState.evalScore = 0;
+      saveState();
+      renderEvaluasiView();
+    }
+
+    /* ============================================================================
+       8. REFLEKSI & HALAMAN PENUTUP
+    ============================================================================ */
+    function loadRefleksiForm() {
+      document.getElementById('ref-q1').value = appState.refleksiData.q1 || '';
+      document.getElementById('ref-q2').value = appState.refleksiData.q2 || '';
+      document.getElementById('ref-q3').value = appState.refleksiData.q3 || '';
+      document.getElementById('ref-q4').value = appState.refleksiData.q4 || '';
+      if (appState.refleksiSaved) {
+        document.getElementById('refleksi-saved-box').classList.remove('hidden');
+      }
+    }
+
+    function saveRefleksi(event) {
+      event.preventDefault();
+      playSfx('success');
+      appState.refleksiData = {
+        q1: document.getElementById('ref-q1').value.trim(),
+        q2: document.getElementById('ref-q2').value.trim(),
+        q3: document.getElementById('ref-q3').value.trim(),
+        q4: document.getElementById('ref-q4').value.trim()
+      };
+      appState.refleksiSaved = true;
+      saveState();
+      document.getElementById('refleksi-saved-box').classList.remove('hidden');
+    }
+
+    function renderPenutupView() {
+      document.getElementById('cert-student-name').textContent = appState.studentName || 'Peserta Didik';
+      document.getElementById('cert-student-class').textContent = `Kelas ${appState.studentClass || 'X'} • Informatika Fase E`;
+      document.getElementById('cert-progress').textContent = `${calculateOverallProgress()}%`;
+
+      if (appState.evalSubmitted) {
+        document.getElementById('cert-eval-score').textContent = `${appState.evalScore} / 100`;
+        let pred = 'Perlu Bimbingan';
+        if (appState.evalScore >= 90) pred = 'Sangat Baik';
+        else if (appState.evalScore >= 75) pred = 'Baik';
+        else if (appState.evalScore >= 60) pred = 'Cukup';
+        document.getElementById('cert-predikat').textContent = pred;
+      } else {
+        document.getElementById('cert-eval-score').textContent = 'Belum Ujian';
+        document.getElementById('cert-predikat').textContent = 'Selesaikan Evaluasi';
+      }
+    }
+
+    /* ============================================================================
+       9. NAVIGASI ANTARHALAMAN & KALKULASI PROGRES GLOBAL
+    ============================================================================ */
+    const ALL_VIEWS = ['landing', 'menu', 'petunjuk', 'tujuan', 'materi', 'eksplorasi', 'simulasi', 'game', 'evaluasi', 'refleksi', 'penutup'];
+
+    function startLearning() {
+      const nameInput = document.getElementById('input-student-name').value.trim();
+      const classInput = document.getElementById('input-student-class').value.trim() || 'X';
+      const errBox = document.getElementById('landing-error');
+
+      if (!nameInput) {
+        errBox.classList.remove('hidden');
+        return;
+      }
+      errBox.classList.add('hidden');
+      appState.studentName = nameInput;
+      appState.studentClass = classInput;
+      saveState();
+      playSfx('success');
+      navigateTo('menu');
+    }
+
+    function navigateTo(viewName) {
+      playSfx('click');
+      appState.currentView = viewName;
+      saveState();
+
+      // Sembunyikan semua view
+      ALL_VIEWS.forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.add('hidden');
+      });
+
+      // Tampilkan view tujuan
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.remove('hidden');
+
+      // Navbar atas tampil di semua halaman kecuali landing
+      const navbar = document.getElementById('top-navbar');
+      if (viewName === 'landing') {
+        navbar.classList.add('hidden');
+      } else {
+        navbar.classList.remove('hidden');
+      }
+
+      // Render data spesifik tiap view
+      if (viewName === 'menu') updateMenuUI();
+      if (viewName === 'materi') renderMateriView();
+      if (viewName === 'eksplorasi') updateEksplorasiUI();
+      if (viewName === 'simulasi') renderSimMissionsUI();
+      if (viewName === 'game') renderActiveGame();
+      if (viewName === 'evaluasi') renderEvaluasiView();
+      if (viewName === 'refleksi') loadRefleksiForm();
+      if (viewName === 'penutup') renderPenutupView();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function calculateOverallProgress() {
+      // Bobot total 100%:
+      // 9 Submateri = 36% (4% per submateri)
+      // 12 Eksplorasi Fitur = 24% (2% per fitur)
+      // 6 Misi Simulasi = 12% (2% per misi)
+      // Game Edukasi (minimal ada skor) = 8%
+      // Evaluasi Selesai = 12%
+      // Refleksi Tersimpan = 8%
+      const materiPct = (appState.completedMateri.length / 9) * 36;
+      const eksPct = (appState.exploredFeatures.length / 12) * 24;
+      const simDone = Object.values(appState.simMissions).filter(Boolean).length;
+      const simPct = (simDone / 6) * 12;
+      const totalGame = appState.gameScores.g1 + appState.gameScores.g2 + appState.gameScores.g3;
+      const gamePct = Math.min(8, (totalGame / 180) * 8);
+      const evalPct = appState.evalSubmitted ? 12 : 0;
+      const refPct = appState.refleksiSaved ? 8 : 0;
+
+      return Math.min(100, Math.round(materiPct + eksPct + simPct + gamePct + evalPct + refPct));
+    }
+
+    function updateGlobalProgressUI() {
+      const pct = calculateOverallProgress();
+      const navBar = document.getElementById('nav-progress-bar');
+      const navText = document.getElementById('nav-progress-text');
+      const navBadge = document.getElementById('nav-student-badge');
+
+      if (navBar) navBar.style.width = `${pct}%`;
+      if (navText) navText.textContent = `${pct}%`;
+      if (navBadge) navBadge.textContent = `${appState.studentName || 'Siswa'} (${appState.studentClass})`;
+
+      updateMenuUI();
+    }
+
+    function updateMenuUI() {
+      const pct = calculateOverallProgress();
+      const nameEl = document.getElementById('menu-student-name');
+      const classEl = document.getElementById('menu-student-class');
+      const pctEl = document.getElementById('menu-progress-pct');
+      const barEl = document.getElementById('menu-progress-bar');
+
+      if (nameEl) nameEl.textContent = appState.studentName || 'Peserta Didik';
+      if (classEl) classEl.textContent = appState.studentClass || 'X';
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (barEl) barEl.style.width = `${pct}%`;
+
+      const mCount = document.getElementById('menu-materi-count');
+      const eScore = document.getElementById('menu-eval-score');
+      if (mCount) mCount.textContent = `Materi: ${appState.completedMateri.length}/9`;
+      if (eScore) eScore.textContent = `Skor Evaluasi: ${appState.evalSubmitted ? appState.evalScore : '-'}`;
+
+      // Update badge kartu menu
+      const bMateri = document.getElementById('badge-materi');
+      const bEks = document.getElementById('badge-eksplorasi');
+      const bEval = document.getElementById('badge-evaluasi');
+      const bRef = document.getElementById('badge-refleksi');
+
+      if (bMateri) bMateri.textContent = `${appState.completedMateri.length}/9 Selesai`;
+      if (bEks) bEks.textContent = `${appState.exploredFeatures.length}/12 Ikon`;
+      if (bEval) bEval.textContent = appState.evalSubmitted ? `Nilai: ${appState.evalScore}` : '10 Soal PG';
+      if (bRef) bRef.textContent = appState.refleksiSaved ? '✅ Tersimpan' : 'Jurnal Siswa';
+    }
+
+    /* ============================================================================
+       10. UTILITAS MODAL & RESET DATA
+    ============================================================================ */
+    function showModal(title, body, onConfirm = null) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').textContent = body;
+      const modal = document.getElementById('custom-modal');
+      const confirmBtn = document.getElementById('modal-confirm-btn');
+      const cancelBtn = document.getElementById('modal-cancel-btn');
+
+      if (onConfirm) {
+        cancelBtn.classList.remove('hidden');
+        confirmBtn.onclick = () => {
+          closeModal();
+          onConfirm();
+        };
+      } else {
+        cancelBtn.classList.add('hidden');
+        confirmBtn.onclick = closeModal;
+      }
+      modal.classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('custom-modal').classList.add('hidden');
+    }
+
+    function resetAllProgress() {
+      showModal(
+        '🔄 Reset Data Pembelajaran?',
+        'Seluruh progres belajar, skor game, nilai evaluasi, dan identitas peserta didik akan dihapus dan dikembalikan ke awal.',
+        () => {
+          localStorage.removeItem('digital_word_skills_state_v1');
+          appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+          document.getElementById('input-student-name').value = '';
+          document.getElementById('input-student-class').value = '';
+          navigateTo('landing');
+        }
+      );
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    /* ============================================================================
+       11. INISIALISASI SAAT HALAMAN DIMUAT
+    ============================================================================ */
+    window.addEventListener('DOMContentLoaded', () => {
+      if (appState.studentName) {
+        document.getElementById('input-student-name').value = appState.studentName;
+        document.getElementById('input-student-class').value = appState.studentClass;
+        updateGlobalProgressUI();
+        navigateTo(appState.currentView === 'landing' ? 'menu' : appState.currentView);
+      } else {
+        navigateTo('landing');
+      }
+    });
+  </script>
+</body>
+</html>
